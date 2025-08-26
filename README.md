@@ -1,6 +1,6 @@
 # Kubernetes Cluster Build Using Ansible Roles
 
-## Kubernetes cluster built using Virtualbox, Vagrant and Ansible roles.
+## Kubernetes cluster built using Virtualbox and Ansible roles.
 
 ### Network Layout For Cluster
   - Private Network 192.168.60.xxx
