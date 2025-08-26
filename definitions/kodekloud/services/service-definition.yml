@@ -1,0 +1,15 @@
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: myapp-service
+spec:
+  type: NodePort
+  ports:
+    - targetPort: 80    # Port opened on the running pod(s)
+      port: 80          # The port opened on the service
+      nodePort: 30008   # The port exposed on the node(s) running the service
+  selector:             # Links the pods to the service
+    app: myapp
+    type: front-end
+...

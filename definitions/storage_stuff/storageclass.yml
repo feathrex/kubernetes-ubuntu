@@ -1,0 +1,15 @@
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: nfs-storage
+#provisioner: nfs.csi.k8s.io # Or community.storage.k8s.io/nfs for nfs-subdir-external-provisioner
+provisioner: community.storage.k8s.io/nfs # Or community.storage.k8s.io/nfs for nfs-subdir-external-provisioner
+parameters:
+  server: worker-01 # Replace with your NFS server IP or hostname
+  share: /mnt # Replace with the exported NFS share path
+reclaimPolicy: Delete # Or Retain, depending on your data retention needs
+volumeBindingMode: Immediate # Or WaitForFirstConsumer
+mountOptions:
+  - hard
+  - nfsvers=4.1 # Adjust NFS version if needed
+allowVolumeExpansion: true # Optional: allows resizing of volumes

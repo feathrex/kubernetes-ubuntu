@@ -1,0 +1,9 @@
+---
+
+resources:
+  - nginx-deployment.yml
+  - nginx-service.yml
+
+commonLabels:
+  company: Mac_Daddy_Adventure
+...

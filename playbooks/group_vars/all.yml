@@ -1,0 +1,158 @@
+---
+#
+# Set version for containerd and k8s to be installed
+#
+containerd_version: '1.7.27-0ubuntu1~24.04.1'
+k8s_version: 1.32.3-1.1
+
+user: feathrex
+
+#
+# Variable to install cilium CNI
+#
+cilium_install: true
+
+#
+# When set to TRUE/true the vxlan overlay is installed.
+# When set to FALSE/false the IPIP overlay is installed.
+#
+vxlan: true
+
+apt_keys:
+  - https://download.docker.com/linux/ubuntu/gpg
+  - https://pkgs.k8s.io/core:/stable:/v1.30/deb/Release.key
+  - https://pkgs.k8s.io/core:/stable:/v1.31/deb/Release.key
+  - https://pkgs.k8s.io/core:/stable:/v1.32/deb/Release.key
+
+apt_repos:
+  - filename: kubernetes-v1.30
+    repo: deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/v1.30/deb/ /
+  - filename: kubernetes-v1.31
+    repo: deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/v1.31/deb/ /
+  - filename: kubernetes-v1.32
+    repo: deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/v1.32/deb/ /
+
+kernel_modules:
+  - overlay
+  - br_netfilter
+
+kubernetes_packages:
+  - "kubelet={{ k8s_version }}"
+  - "kubeadm={{ k8s_version }}"
+  - "kubectl={{ k8s_version }}"
+  - "containerd={{ containerd_version }}"
+
+os_packages_all:
+  - apt-transport-https
+  - bridge-utils
+  - ca-certificates
+  - chrony
+  - curl
+  - gnupg-agent
+  - ipset
+  - net-tools
+  - software-properties-common
+  - sshpass
+  - sysstat
+  - tree
+  - vim
+  - ipvsadm
+  - socat
+
+#
+# For Ubuntu 22.04
+#
+controlplane_packages:
+  - python3-pip
+  - etcd-client
+  - httping
+  - jq
+  - traceroute
+  - yamllint
+
+#
+# CNI pre-reqs
+#
+sysctl_settings:
+  - name: net.ipv4.ip_forward
+    value: 1
+  - name: net.bridge.bridge-nf-call-iptables
+    value: 1
+  - name: net.bridge.bridge-nf-call-ip6tables
+    value: 1
+  - name: net.ipv6.conf.all.disable_ipv6
+    value: 1
+  - name: net.ipv6.conf.default.disable_ipv6
+    value: 1
+  - name: net.ipv6.conf.lo.disable_ipv6
+    value: 1
+
+#
+# Helm
+#
+helm_install_script: https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-3
+
+#
+# Cilium Variables
+#
+cilium_version: v1.18.1
+
+cilium_helm_repo: https://helm.cilium.io/
+
+cilium_cli_version: v0.18.6
+cilium_cli_arch: amd64
+cilium_cli_version_url: https://raw.githubusercontent.com/cilium/cilium-cli/main/stable.txt
+
+cilium_cli_url: https://github.com/cilium/cilium-cli/releases/download/{{ cilium_cli_version }}/cilium-linux-{{ cilium_cli_arch }}.tar.gz
+cilium_cli_sha256sum: https://github.com/cilium/cilium-cli/releases/download/{{ cilium_cli_version }}/cilium-linux-{{ cilium_cli_arch }}.tar.gz.sha256sum
+
+#
+# Hubble Varibles
+#
+hubble_cli_version: v1.17.5
+hubble_cli_arch: amd64
+
+hubble_cli_version_url: https://raw.githubusercontent.com/cilium/hubble/master/stable.txt
+hubble_cli_url: https://github.com/cilium/hubble/releases/download/{{ hubble_cli_version }}/hubble-linux-{{ hubble_cli_arch }}.tar.gz
+hubble_cli_sha256sum: https://github.com/cilium/hubble/releases/download/{{ hubble_cli_version }}/hubble-linux-{{ hubble_cli_arch }}.tar.gz.sha256sum
+
+
+#
+# Calico Variables
+#
+calico_version: v3.30.2
+calico_custom_resource: /vagrant/calico-operators/calico-custom-resources.yml
+calico_url: https://raw.githubusercontent.com/projectcalico/calico/{{ calico_version }}/manifests/calico.yaml
+kubectl_calico_url: https://github.com/projectcalico/calico/releases/download/{{ calico_version }}/calicoctl-linux-amd64
+calico_vxlan: https://raw.githubusercontent.com/projectcalico/calico/{{ calico_version }}/manifests/tigera-operator.yaml
+
+
+#
+# Kube VIP
+#
+kube_vip_helm_repo: "https://kube-vip.github.io/helm-charts/"
+kube_vip_version: "0.8.0"
+kube_vip_interface: "enp0s3"
+kube_vip_ip_address: "10.0.1.130"
+
+
+#
+# Define the pod CIDR network
+#
+pod_network_cidr: 10.240.0.0/16
+
+k8s_join_var: hostsvars['controller-01']['k8s_join']
+
+sshkey: /home/"{{ user }}\"/.ssh/id_ed25519.pub
+sshkey_filename: id_ed25519
+ssh_dir_path: /home/"\{{ user }}\"/.ssh
+
+#
+# NFS & LVM variables
+#
+worker_pv: /dev/sdb
+volume_group: k8s-share-vg
+logical_volume: share-vol
+logical_volume_full_path: /dev/mapper/k8s--share--vg-share--vol
+logical_volume_size: "25%VG"
+

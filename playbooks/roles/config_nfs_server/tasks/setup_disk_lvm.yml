@@ -1,0 +1,31 @@
+---
+
+- name: Read device information for /dev/sdb
+  community.general.parted:
+    device: '{{ worker_pv }}'
+   #unit: MiB
+  register: sdb_info
+
+- name: Partition /dev/sdb on worker-01
+  community.general.parted:
+    device: '{{ worker_pv }}'
+    number: '{{ item.num }}'
+    state: absent
+  loop: '{{ sdb_info.partitions }}'
+
+- name: Create LVM PV with /dev/sdb
+  community.general.lvm_pv:
+    device: '{{ worker_pv }}'
+
+- name: Create LVM Group
+  community.general.lvg:
+    vg: '{{ volume_group }}'
+    pvs:
+      - '{{ worker_pv }}'
+
+- name: Create Volume
+  community.general.lvol:
+    vg: '{{ volume_group }}'
+    lv: '{{ logical_volume }}'
+    size: '{{ logical_volume_size }}'
+

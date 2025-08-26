@@ -1,0 +1,28 @@
+---
+# Application servers
+all:
+  vars:
+    #ansible_user: vagrant
+    ansible_user: feathrex
+  children:
+    ansible:
+      hosts:
+        ansible-c:
+    cluster:
+      hosts:
+        controller-01:
+        worker-01:
+        worker-02:
+        worker-03:
+        #worker-04:
+        #kubelb-01:
+    controllers:
+      hosts:
+        controller-01:
+    workers:
+      hosts:
+        worker-01:
+        worker-02:
+        worker-03:
+        #worker-04:
+...

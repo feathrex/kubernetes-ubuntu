@@ -1,0 +1,10 @@
+---
+# vars file for k8s-rolling-update
+k8s_version: 1.22.8-00
+containerd_version: 1.6.18-1
+
+kubernetes_packages:
+  - "kubelet={{ k8s_version }}"
+  - "kubeadm={{ k8s_version }}"
+  - "kubectl={{ k8s_version }}"
+  - "containerd.io={{ containerd_version }}"

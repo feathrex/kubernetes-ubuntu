@@ -1,0 +1,22 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: myaffinity-app-pod
+spec:
+  containers:
+    - name: data-affinity-processor
+      image: nginx
+      resources:
+        limits:
+          cpu: "500m"
+          memory: "128Mi"
+  affinity:
+    nodeAffinity:
+      requiredDuringSchedulingIgnoredDuringExecution:
+        nodeSelectorTerms:
+          - matchExpressions:
+              - key: size
+                operator: In
+                values:
+                  - "XLarge"
+                  - "Large"

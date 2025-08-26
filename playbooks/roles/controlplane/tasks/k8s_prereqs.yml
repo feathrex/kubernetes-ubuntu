@@ -1,0 +1,30 @@
+---
+
+- name: Install Ansible Software Packages For controlplane
+  ansible.builtin.apt:
+    name: "{{ controlplane_packages }}"
+    state: present
+  with_items:
+    - "{{ controlplane_packages }}"
+
+- name: Install kubectl-calico kubectl plugin
+  ansible.builtin.get_url:
+    url: "{{ kubectl_calico_url }}"
+    dest: /usr/local/bin/kubectl-calico
+    owner: root
+    group: root
+    mode: '0755'
+# when: ansible_facts['hostname'] == "controller-01"
+
+- name: Download Helm Install Script
+  ansible.builtin.get_url:
+    url: "{{ helm_install_script }}"
+    dest: /tmp/get_helm.sh
+    owner: root
+    group: root
+    mode: '0755'
+
+- name: Execute Helm Install Script
+  ansible.builtin.command: bash /tmp/get_helm.sh
+  changed_when: false
+

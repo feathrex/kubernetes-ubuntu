@@ -1,0 +1,156 @@
+---
+- name: Add apt signing keys for docker and K8S
+  ansible.builtin.apt_key:
+    url: "{{ item }}"
+    state: present
+  with_items:
+    - "{{ apt_keys }}"
+
+- name: Create /etc/apt/keyrings directory
+  ansible.builtin.file:
+    path: /etc/apt/keyrings
+    state: directory
+    mode: '0755'
+
+- name: Add gpg key for K8S
+  ansible.builtin.shell: curl -fsSL "{{ apt_keys[1] }}" | sudo gpg --dearmor -o /etc/apt/keyrings/kubernetes-apt-keyring.gpg
+
+- name: Add Package Repositories
+  ansible.builtin.apt_repository:
+    repo: "{{ item.repo }}"
+    filename: "{{ item.filename }}"
+    state: present
+  with_items:
+    - "{{ apt_repos }}"
+
+- name: Install Common Software Packages VIA Role
+  ansible.builtin.apt:
+    name: "{{ os_packages_all }}"
+    state: present
+  with_items: "{{ os_packages_all }}"
+
+- name: Upgrade the OS (apt-get dist-upgrade)
+  ansible.builtin.apt:
+    upgrade: dist
+    update_cache: true
+
+- name: Install K8S Software Packages VIA Role
+  ansible.builtin.apt:
+    name: "{{ kubernetes_packages }}"
+    state: present
+  with_items:
+    - "{{ kubernetes_packages }}"
+
+- name: Load netfilter kernel module
+  community.general.modprobe:
+    name: "{{ item }}"
+    state: present
+  with_items:
+    - "{{ kernel_modules }}"
+
+- name: Create /etc/containerd directory
+  ansible.builtin.file:
+    path: /etc/containerd
+    state: directory
+    mode: '0755'
+
+#
+# Try and think up another way to do this to get rid of using shell module
+#
+- name: Update /etc/containerd/config.toml
+  ansible.builtin.shell: containerd config default | sudo tee /etc/containerd/config.toml
+
+- name: Create /etc/crictl.yaml
+  ansible.builtin.copy:
+    dest: /etc/crictl.yaml
+    owner: root
+    group: root
+    mode: '0644'
+    content: |
+      runtime-endpoint: unix:///run/containerd/containerd.sock
+      image-endpoint: unix:///run/containerd/containerd.sock
+      timeout: 2
+      debug: false
+      pull-image-on-create: true
+
+- name: Update /etc/containerd/config.toml
+  ansible.builtin.lineinfile:
+    path: /etc/containerd/config.toml
+    regex: 'SystemdCgroup'
+    line: 'SystemdCgroup = true'
+  notify:
+    - Restart containerd
+
+- name: Set sysctl
+  ansible.posix.sysctl:
+    name: "{{ item.name }}"
+    value: "{{ item.value }}"
+    state: present
+    reload: true
+  with_items:
+    - "{{ sysctl_settings }}"
+
+- name: Enable Chrony
+  ansible.builtin.service:
+    name: chrony
+    state: started
+    enabled: true
+
+- name: Set timezone to America/Denver
+  community.general.timezone:
+    name: America/Denver
+
+- name: Allow ssh to host
+  ansible.builtin.lineinfile:
+    path: "{{ item }}"
+    regex: '^PasswordAuthentication'
+    line: 'PasswordAuthentication yes'
+  with_items:
+    - /etc/ssh/sshd_config
+  notify:
+    - Restart SSH
+
+- name: Remove swapfile from /etc/fstab
+  ansible.posix.mount:
+    name: "{{ item }}"
+    fstype: swap
+    state: absent
+  with_items:
+    - swap
+    - none
+
+- name: Disable multipathd service
+  ansible.builtin.service:
+    name: multipathd
+    state: stopped
+    enabled: false
+
+- name: Disable swap
+  ansible.builtin.command: swapoff -a
+  when: ansible_swaptotal_mb > 0
+
+- name: Configure node ip
+  ansible.builtin.lineinfile:
+    path: /etc/default/kubelet
+    line: KUBELET_EXTRA_ARGS=--node-ip={{ ansible_default_ipv4.address }}
+    create: true
+    mode: '0644'
+  notify:
+    - Restart containerd
+    - Restart kubelet
+
+- name: Flush Handlers
+  ansible.builtin.meta: flush_handlers
+
+- name: Delay for 15 seconds
+  ansible.builtin.pause:
+    seconds: 15
+
+#- name: Place hold on  K8S Software Packages
+#  ansible.builtin.dpkg_selections:
+#    name: "{{ kubernetes_packages }}"
+#    state: hold
+#  with_items:
+#    - "{{ kubernetes_packages }}"
+#
+

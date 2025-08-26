@@ -1,0 +1,14 @@
+---
+
+- name: Create File System
+  community.general.filesystem:
+    fstype: xfs
+    dev: '{{ logical_volume_full_path }}'
+
+- name: Mount file system
+  ansible.posix.mount:
+    src: '{{ logical_volume_full_path }}'
+    path: /mnt
+    fstype: xfs
+    state: present
+

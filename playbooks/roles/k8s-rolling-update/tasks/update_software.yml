@@ -1,0 +1,11 @@
+---
+
+- name: Upgrade kubeadm, kubectl and kubelet packages
+  package:
+    name: "{{ kubernetes_packages }}"
+    state: present
+    update_cache: true
+  with_items:
+    - "{{ kubernetes_packages }}"
+  become: True
+...

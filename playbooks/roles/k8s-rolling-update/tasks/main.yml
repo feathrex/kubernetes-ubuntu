@@ -1,0 +1,60 @@
+---
+- name: Get the node's details
+  command: >-
+    {{ bin_dir }}/kubectl get node
+    {{ kube_override_hostname|default(inventory_hostname) }}
+    -o json
+  register: kubectl_get_node
+  delegate_to: "{{ groups['controllers'][0] }}"
+  failed_when: false
+  changed_when: false
+  when: groups['controllers'][0]
+
+- name: Get installed version of kubelet
+  debug:
+    msg: "{{ item }}"
+  with_items: "{{ kubectl_get_node['stdout'] | from_json | json_query('status.nodeInfo.kubeletVersion') }}"
+  register: kubelet_version
+  when: groups['controllers'][0]
+
+#- set_fact:
+#    kube_v: kubelet_version
+
+- debug:
+    msg: "{{ kubelet_version }}"
+
+- name: Upgrade Nodes
+  when:
+    # When status.conditions[x].type == Ready then check stats.conditions[x].status for True|False
+    - kubectl_get_node['stdout'] | from_json | json_query("status.conditions[?type == 'Ready'].status")
+    # If spec.unschedulable is defined then the node is cordoned
+    - not (kubectl_get_node['stdout'] | from_json).spec.unschedulable is defined
+  block:
+    - name: Upgrade Software Controller Node {{ primary_controller }}
+      include_tasks: update_software.yml
+      when: ansible_hostname == primary_controller
+
+    - name: Run kubeadm on primary controller node {{ ansible_hostname }}
+      include_tasks: update_primary_controller.yml
+      when: ansible_hostname == primary_controller
+
+    - name: Upgrade Secondary Controller Nodes
+      include_tasks: update_secondary_controllers.yml
+      when: ansible_hostname != primary_controller
+
+    - name: Cordon & drain node {{ ansible_hostname }}
+      include_tasks: cordon_drain.yml
+      when: ansible_hostname != primary_controller
+
+    - name: Upgrade K8S software {{ ansible_hostname }}
+      include_tasks: update_software.yml
+      when: ansible_hostname != primary_controller
+
+    - name: Execute kubeadm upgrade node {{ ansible_hostname }}
+      include_tasks: kubeadm_node_upgrade.yml
+      when: ansible_hostname != primary_controller
+
+    - name: Uncordon node {{ ansible_hostname }}
+      include_tasks: uncordon.yml
+      when: ansible_hostname != primary_controller
+...

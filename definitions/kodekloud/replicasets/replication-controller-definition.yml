@@ -1,0 +1,25 @@
+apiVersion: v1
+kind: ReplicationController
+metadata:
+  name: myapp-replication-controller
+  labels:
+    name: myapp-rc
+    type: front-end
+spec:
+  template:
+    metadata:           # metadata is a YAML Dictionary
+      name: myapp-pod
+      labels:           # labels is a dictionary w/in the metadata dictionary
+        app: myapp      #
+        type: front-end
+    spec:
+      containers:                 # containers is a YAML List/Array
+        - name: myapp-container     # name is the first item in a YAML List/Array
+          image: nginx
+          resources:
+            limits:
+              memory: "128Mi"
+              cpu: "500m"
+          ports:
+            - containerPort: 80
+  replicas: 4

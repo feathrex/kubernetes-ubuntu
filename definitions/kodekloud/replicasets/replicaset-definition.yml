@@ -1,0 +1,30 @@
+---
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: myapp-replicaset
+  labels:
+    app: myapp
+    type: frontend
+spec:
+  template:
+    metadata:                     # metadata is a YAML Dictionary
+      name: myapp-pod
+      labels:                     # labels is a dictionary w/in the metadata dictionary
+        app: myapp                #
+        type: frontend-rs         ## This label MUST match the value below in matchLabels!!!!
+    spec:                         # spec is a Dictionary
+      containers:                 # containers is a YAML List/Array
+      - name: nginx-container     # name is the first item in a YAML List/Array
+        image: nginx
+        resources:
+          limits:
+            memory: "128Mi"
+            cpu: "500m"
+        ports:
+        - containerPort: 80
+  replicas: 4
+  selector:
+    matchLabels:
+      type: frontend-rs
+...

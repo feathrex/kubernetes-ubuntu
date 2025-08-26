@@ -1,0 +1,8 @@
+---
+
+# my-custom-values.yaml example
+kube-vip:
+  config:
+  address: "{{ kube_vip_ip_address }}"
+  vip_interface: "{{ kube_vip_interface }}"
+

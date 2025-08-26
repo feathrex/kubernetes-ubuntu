@@ -1,0 +1,52 @@
+---
+
+#- name: Install kubernetes metrics server
+# ansible.builtin.command:
+#   cmd: kubectl apply -f https://github.com/kubernetes-sigs/metrics-server/releases/latest/download/components.yaml
+
+- name: Get latest version of Cilium CLI
+  ansible.builtin.get_url:
+    url: "{{ cilium_cli_version_url }}"
+    dest: /tmp/cilium_cli_version.txt
+    mode: '0644'
+
+- name: Get latest version of Cilium CLI tarball
+  ansible.builtin.get_url:
+    url: "{{ cilium_cli_url }}"
+    dest: /tmp/cilium.tar.gz
+    backup: false
+    force: true
+    owner: "{{ user }}"
+    group: "{{ user }}"
+    mode: '0644'
+    checksum: sha256:{{ cilium_cli_sha256sum }}
+
+- name: Extract Cilium CLI tar ball
+  ansible.builtin.unarchive:
+    src: /tmp/cilium.tar.gz
+    dest: /usr/local/bin
+    mode: '0755'
+    owner: root
+    group: root
+    remote_src: true
+
+- name: Setup cilium helm repo
+  kubernetes.core.helm_repository:
+    name: cilium
+    repo_url: "{{ cilium_helm_repo }}"
+  become: false
+
+- name: Install cilium
+  kubernetes.core.helm:
+    name: cilium
+    chart_ref: cilium/cilium
+    chart_version: "{{ cilium_version }}"
+    release_namespace: kube-system
+    set_values:
+      - value: ipam.mode=kubernetes
+      - value: ipv4.enabled=true
+      - value: kubeProxyReplacement=true
+      - value: k8sServiceHost=10.0.1.131
+      - value: k8sServicePort=6443
+  become: false
+

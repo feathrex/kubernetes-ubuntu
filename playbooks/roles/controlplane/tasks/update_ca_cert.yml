@@ -1,0 +1,9 @@
+---
+
+- name: Copy ca.pem from controller-01 to local
+  fetch:
+    src: /etc/kubernetes/pki/ca.crt
+    dest: /home/feathrex/Documents/Udemy/kubernetes-multiha/files/ca.pem
+    flat: true
+# when: ansible_facts['hostname'] == "controller-01"
+

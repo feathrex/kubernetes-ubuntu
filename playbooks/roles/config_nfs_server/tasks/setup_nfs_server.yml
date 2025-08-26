@@ -1,0 +1,21 @@
+---
+
+- name: Install NFS packages
+  ansible.builtin.package:
+    name: nfs-kernel-server
+    state: present
+
+- name: Start NFS Server
+  ansible.builtin.service:
+    name: nfs-server
+    state: started
+    enabled: true
+
+- name: Add share to /etc/exports
+  ansible.builtin.lineinfile:
+    path: /etc/exports
+    line: "/mnt 10.0.1.0/24(rw,sync,no_subtree_check)"
+    create: true
+    state: present
+  notify: Restart NFS Server
+

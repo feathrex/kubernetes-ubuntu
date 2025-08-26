@@ -1,0 +1,54 @@
+---
+
+- name: Debug
+  ansible.builtin.debug:
+    msg:
+      - "{{ cilium_install }}"
+      - "{{ cilium_install | type_debug }}"
+#
+# When using Calico CNI
+#
+- name: Initialize the Kubernetes cluster using kubeadm
+  ansible.builtin.command: kubeadm init --apiserver-advertise-address={{ ansible_default_ipv4.address }} \
+      --apiserver-cert-extra-sans={{ ansible_default_ipv4.address }}  --node-name={{ ansible_hostname }} \
+      --pod-network-cidr={{ pod_network_cidr }}
+  when: (ansible_facts['hostname'] == "controller-01") and (cilium_install == false)
+
+#
+# When using Cilium CNI
+# addition of the --skip-phases to not install kube-proxy
+#
+- name: Initialize the Kubernetes cluster using kubeadm to not use kube-proxy
+  ansible.builtin.command: kubeadm init --apiserver-advertise-address={{ ansible_default_ipv4.address }} \
+           --apiserver-cert-extra-sans={{ ansible_default_ipv4.address }}  --node-name={{ ansible_hostname }} \
+           --skip-phases=addon/kube-proxy --pod-network-cidr={{ pod_network_cidr }} \
+           --control-plane-endpoint={{ ansible_default_ipv4.address }}
+  when: (ansible_facts['hostname'] == "controller-01") and (cilium_install == true)
+
+- name: Generate join command
+  ansible.builtin.command: kubeadm token create --print-join-command
+  register: join_command
+
+- name: Set cluster join info into fact
+  ansible.builtin.set_fact:
+    k8s_join: "{{ join_command.stdout }}"
+
+- name: Copy join command to local file
+  local_action: copy content="{{ join_command.stdout_lines[0] }}" dest="./join-command"
+
+- name: Set cluster join using command
+  ansible.builtin.command: kubeadm token create --print-join-command
+  register: k8s_join
+
+- name: Create kubectl/bash completion
+  ansible.builtin.shell: kubectl completion bash > /tmp/kubectl
+
+- name: Move kubectl shell completion file to correct location
+  ansible.builtin.command: mv /tmp/kubectl /etc/bash_completion.d/kubectl
+
+- name: Create helm/bash completion
+  ansible.builtin.shell: helm completion bash > /tmp/helm
+
+- name: Move helm shell completion file to correct location
+  ansible.builtin.command: mv /tmp/helm /etc/bash_completion.d/helm
+

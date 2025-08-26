@@ -1,0 +1,46 @@
+---
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: simple-webapp
+  labels:
+    app: App1
+    function: Front-end
+spec:
+  replicas: 4
+  selector:
+    matchLabels:
+      app: App-simpleweb     # This label MUST match the label in the container template
+  template:
+    metadata:
+      labels:
+        app: App-simpleweb   # This label MUST match the label defined in the replicaSet matchLabels
+        function: Front-end
+    spec:
+      containers:
+        - name: simple-webapp
+          image: feathrex/simpleweb:blue
+          resources:
+            limits:
+              cpu: "500m"
+              memory: "258Mi"
+          ports:
+            - containerPort: 8080
+...
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: simple-webapp
+  labels:
+    app: simple-webapp
+    function: webapp-service
+spec:
+  type: NodePort
+  ports:
+    - targetPort: 8080
+      port: 8080
+      nodePort: 30080
+  selector:
+    app: App-simpleweb    # This label MUST match the label defined in the template for the container.
+...
