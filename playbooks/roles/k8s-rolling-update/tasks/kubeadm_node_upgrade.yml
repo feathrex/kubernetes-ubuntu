@@ -1,0 +1,7 @@
+---
+
+- name: Execute kubeadm upgrade node on remaining nodes {{ ansible_hostname }}
+  command: >-
+    {{ bin_dir }}/kubeadm upgrade node
+  become: True
+...

@@ -1,0 +1,87 @@
+---
+
+- name: Add set -o vi to my .bashrc
+  ansible.builtin.lineinfile:
+    path: "/home/{{ user }}/.bashrc"
+    regexp: '^set -o vi'
+    line: set -o vi
+
+- name: Set vim as my default editor
+  ansible.builtin.lineinfile:
+    path: "/home/{{ user }}/.bashrc"
+    line: export EDITOR=vim
+    insertbefore: 'set -o vi'
+
+- name: Add user to root group
+  ansible.builtin.user:
+    name: "{{ user }}"
+    groups: root
+    append: true
+
+- name: Update user's .vimrc
+  ansible.builtin.lineinfile:
+    path: "/home/{{ user }}/.vimrc"
+    line: set tabstop=2 shiftwidth=2 softtabstop=2 smarttab expandtab
+    owner: "{{ user }}"
+    group: "{{ user }}"
+    mode: '0644'
+    create: true
+
+- name: Update user's ssh config
+  ansible.builtin.lineinfile:
+    path: "/home/{{ user }}/.ssh/config"
+    line: StrictHostKeyChecking=no
+    owner: "{{ user }}"
+    group: "{{ user }}"
+    create: true
+    mode: '0600'
+  become: false
+
+- name: Generate SSH key "{{ sshkey_filename }}"
+  community.crypto.openssh_keypair:
+    path: "/home/{{ user }}/.ssh/{{ sshkey_filename }}"
+    type: ed25519
+    state: present
+    force: false
+    owner: "{{ user }}"
+    group: "{{ user }}"
+    mode: '0600'
+  become: false
+
+- name: Setup kubeconfig for "{{ user }}" user
+  ansible.builtin.file:
+    path: "/home/{{ user }}/.kube"
+    state: directory
+    owner: "{{ user }}"
+    group: "{{ user }}"
+    mode: '0755'
+
+- name: Copy /etc/kubernetes/admin.conf for "{{ user }}"
+  ansible.builtin.command: "{{ item }}"
+  with_items:
+    - cp -i /etc/kubernetes/admin.conf /home/"{{ user }}"/.kube/config
+    - chown "{{ user }}":"{{ user }}" /home/"{{ user }}"/.kube/config
+# when: ansible_facts['hostname'] == "controller-01"
+
+- name: Adding calicoctl Environment Variables To .bashrc
+  ansible.builtin.lineinfile:
+    dest: ~/.bashrc
+    line: '{{ item }}'
+    insertbefore: 'set -o vi'
+  become: false
+  with_items:
+    - 'DATASTORE_TYPE=kubernetes'
+    - 'KUBECONFIG=~/.kube/config'
+    - 'KUBERNETES_MASTER=https://{{ ansible_default_ipv4.address }}:6443'
+
+- name: Add myetcdctl alias to my .bashrc
+  ansible.builtin.blockinfile:
+    path: ~/.bashrc
+    insertafter: EOF
+    block: |
+      myetcdctl() {
+        /usr/bin/sudo ETCDCTL_API=3 etcdctl "$@" --cacert=/etc/kubernetes/pki/etcd/ca.crt \
+        --key=/etc/kubernetes/pki/etcd/server.key --cert=/etc/kubernetes/pki/etcd/server.crt
+      }
+  become: false
+

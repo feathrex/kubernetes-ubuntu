@@ -1,0 +1,20 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mynginx
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: mynginx
+  template:
+    metadata:
+      labels:
+        app: nginx-pod
+        env: production
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:1.19.1
+...

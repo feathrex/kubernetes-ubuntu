@@ -1,0 +1,24 @@
+---
+- name: Install NFS client packages
+  ansible.builtin.package:
+    name: nfs-common
+    state: present
+
+- name: Gather service facts
+  ansible.builtin.service_facts:
+
+- name: Check if rpc-statd.service is running
+  ansible.builtin.debug:
+    msg: "rpc-statd.service is running"
+  retries: 6
+  delay: 10
+  when: ansible_facts.services['rpc-statd.service'].state == "running"
+
+- name: Mount NFS
+  ansible.posix.mount:
+    src: worker-01:/mnt
+    path: /mnt
+    opts: rw,sync,hard
+    state: mounted
+    fstype: nfs
+

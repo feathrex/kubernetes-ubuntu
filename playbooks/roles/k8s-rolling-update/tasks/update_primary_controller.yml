@@ -1,0 +1,6 @@
+---
+
+- name: Execute kubeadm upgrade apply on {{ ansible_hostname }}
+  command: >-
+    {{ bin_dir }}/kubeadm upgrade apply "{{ kubelet_version }}" --yes
+  become: True

@@ -1,0 +1,11 @@
+---
+
+- name: Copy the join command to server location
+  ansible.builtin.copy: # src=join-command dest=/tmp/join-command.sh mode=0755
+    src: join-command
+    dest: /tmp/join-command.sh
+    mode: '0755'
+
+- name: Join the node to cluster
+  ansible.builtin.command: sh /tmp/join-command.sh
+

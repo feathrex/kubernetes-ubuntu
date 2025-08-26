@@ -1,0 +1,13 @@
+---
+# handlers file for k8s-rolling-update
+
+- name: systemd daemon reload
+  systemd:
+    daemon_reload: True
+  #when: groups['controllers'][1] or groups['controllers'][2]
+
+- name: Restart kubelet service
+  service:
+    name: kubelet
+    state: restarted
+  #when: groups['controllers'][1] or groups['controllers'][2]

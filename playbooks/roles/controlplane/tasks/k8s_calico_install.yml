@@ -1,0 +1,74 @@
+---
+
+- name: Copy Calico yaml file
+  ansible.builtin.copy:
+    src: calico.yaml
+    dest: /home/feathrex/calico.yaml
+    mode: '0644'
+    owner: feathrex
+    group: feathrex
+# when: ansible_facts['hostname'] == "controller-01"
+
+- name: Copy Calico Custom Resource yaml file
+  ansible.builtin.copy:
+    src: calico-custom-resources.yml
+    dest: /home/feathrex/calico-custom-resources.yml
+    mode: '0644'
+    owner: feathrex
+    group: feathrex
+# when: ansible_facts['hostname'] == "controller-01"
+
+- name: Install calico pod network with vxlan overlay network
+  ansible.builtin.command: kubectl create -f "{{ calico_vxlan }}"
+  become: false
+# when: [ansible_facts['hostname'] == "controller-01"] and ["vxlan" == true]
+
+- name: Create Calico Resources
+  ansible.builtin.command: kubectl create -f /home/feathrex/calico-custom-resources.yml
+  become: false
+  when: [ansible_facts['hostname'] == "controller-01"] and ["vxlan" == true]
+
+# - name: Install calico pod network with IP-in-IP overlay network
+#   ansible.builtin.command: kubectl create -f https://raw.githubusercontent.com/projectcalico/calico/{{ calico_version }}/manifests/calico.yaml
+#   #shell: kubectl create -f https://raw.githubusercontent.com/projectcalico/calico/{{ calico_version }}/manifests/calico.yaml
+#   become: false
+#   #shell: kubectl create -f https://raw.githubusercontent.com/projectcalico/calico/v3.24.5/manifests/calico.yaml
+#   #shell: kubectl create -f https://raw.githubusercontent.com/projectcalico/calico/{{ calico_version }}/manifests/calico.yaml
+#   #when: [ansible_facts['hostname'] == "controller-01"] and ["vxlan" != true]
+
+
+# - name: Create tigera-operator namespace
+#   kubernetes.core.k8s:
+#     name: tigera-operator
+#     api_version: v1
+#     kind: Namespace
+#     state: present
+#     kubeconfig: /home/vagrant/.kube/config
+#   when: ansible_facts['hostname'] == "controller-01"
+
+# - name: Setup calico helm repo
+#   kubernetes.core.helm_repository:
+#     name: projectcalico
+#     repo_url: https://docs.tigera.io/calico/charts
+#     repo_state: present
+#   become: false
+#   when: ansible_facts['hostname'] == "controller-01"
+
+# - name: Install calico
+#   kubernetes.core.helm:
+#     name: projecdtcalico
+#     chart_ref: projectcalico/tigera-operator
+#     chart_version: "{{ calico_version }}"
+#     release_namespace: tigera-operator
+#     #values_files: "{{ calico_custom_resource }}"
+#     values_files:
+#       #- "{{ calico_vxlan }}"            # when calico_vxlan is commented and calico_customresource isn't IP-in-IP is used
+#       - "{{ calico_custom_resource }}"   # when calico_vxlan is uncommented and calico_custom_resource is commented IP-in-IP is used
+#   become: false
+#   when: ansible_facts['hostname'] == "controller-01"
+
+# - name: Create Calico Resources
+#   ansible.builtin.command: kubectl create -f /vagrant/calico-operators/calico-custom-resources.yml
+#   become: false
+# # when: [ansible_facts['hostname'] == "controller-01"] and ["vxlan" == true]
+

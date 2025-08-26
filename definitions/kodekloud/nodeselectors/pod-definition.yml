@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: myapp-pod
+spec:
+  containers:
+    - name: data-processor
+      image: nginx
+      resources:
+        limits:
+          cpu: "500m"
+          memory: "128Mi"
+  nodeSelector:
+    size: Large

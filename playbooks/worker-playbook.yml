@@ -1,0 +1,26 @@
+---
+- name: Installs and configures K8S on worker nodes
+  hosts: workers
+  become: true
+
+  roles:
+    - common
+    - workernodes
+
+  tasks:
+#   - name: Deploy "{{ user }}" ssh key
+#     ansible.builtin.include_role:
+#       name: common
+#       tasks_from: deploy-sshkey.yml
+
+    - name: Setup NFS server
+      ansible.builtin.include_role:
+        name:  config_nfs_server
+      when: inventory_hostname in groups['workers'][0]
+
+    - name: Setup NFS client
+      ansible.builtin.include_role:
+        name: config_nfs_client
+      when: inventory_hostname in groups['workers'][1:]
+
+...

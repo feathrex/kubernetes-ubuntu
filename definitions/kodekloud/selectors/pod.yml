@@ -1,0 +1,22 @@
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: nginx
+  labels:
+    app: myapp-app
+    tier: frontend
+    department: web-development
+    owner: Bob_SillySally
+spec:
+  containers:
+    - name: nginx-container
+      image: nginx:latest
+      resources:
+        limits:
+          memory: "128Mi"
+          cpu: "500m"
+      ports:
+        - containerPort: 80
+
+...

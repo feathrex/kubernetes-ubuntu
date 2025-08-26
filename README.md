@@ -1,3 +1,22 @@
+
+# Kubernetes Cluster Build Using Ansible Roles
+
+## Kubernetes cluster built using Virtualbox and Ansible roles.
+
+### Network Layout For Cluster
+  - Private Network 192.168.60.xxx
+  - Public Network 10.0.1.xxx
+  - Calico Pod Network CIDR 10.240.0.0/16
+
+### Ansible Playbooks Used To Build Kubernetes Cluster
+  - playbooks/controlplane-playbook.yml
+  - playbooks/worker-playbook.yml
+
+### Update playbooks/roles/common/vars/main.yml to change version(s) of containerd, kubernetes, enable or disable calico network overlay
+  - containerd_version: 1.6.8-1
+  - k8s_version: 1.25.0-00
+
+=======
 # kubernetes-ubuntu
 
 
@@ -91,3 +110,4 @@ For open source projects, say how it is licensed.
 
 ## Project status
 If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+>>>>>>> README.md

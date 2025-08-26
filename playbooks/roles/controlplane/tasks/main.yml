@@ -1,0 +1,27 @@
+---
+
+- name: Prequisites
+  ansible.builtin.include_tasks: k8s_prereqs.yml
+
+- name: Cluster startup
+  ansible.builtin.include_tasks: k8s_startup.yml
+  when: ansible_facts['hostname'] == "controller-01"
+
+- name: Setup feathrex User ENV
+  ansible.builtin.include_tasks: feathrex_user_env.yml
+
+- name: Calico setup
+  ansible.builtin.include_tasks: k8s_calico_install.yml
+  when: (ansible_facts['hostname'] == "controller-01") and (cilium_install == false)
+
+- name: Cilium setup
+  ansible.builtin.include_tasks: k8s_cilium_install.yml
+  when: (ansible_facts['hostname'] == "controller-01") and (cilium_install == true)
+
+- name: kube-vip setup
+  ansible.builtin.include_tasks: k8s_kube_vip_install.yml
+  when: (ansible_facts['hostname'] == "controller-01") and (cilium_install == true)
+
+- name: Copy CA Cert
+  ansible.builtin.include_tasks: update_ca_cert.yml
+
