@@ -3,7 +3,8 @@
 # Set version for containerd and k8s to be installed
 #
 containerd_version: '1.7.27-0ubuntu1~24.04.1'
-k8s_version: 1.32.3-1.1
+#k8s_version: 1.32.3-1.1
+k8s_version: 1.33.0-1.1
 
 user: feathrex
 
@@ -20,17 +21,17 @@ vxlan: true
 
 apt_keys:
   - https://download.docker.com/linux/ubuntu/gpg
-  - https://pkgs.k8s.io/core:/stable:/v1.30/deb/Release.key
   - https://pkgs.k8s.io/core:/stable:/v1.31/deb/Release.key
   - https://pkgs.k8s.io/core:/stable:/v1.32/deb/Release.key
+  - https://pkgs.k8s.io/core:/stable:/v1.33/deb/Release.key
 
 apt_repos:
-  - filename: kubernetes-v1.30
-    repo: deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/v1.30/deb/ /
   - filename: kubernetes-v1.31
     repo: deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/v1.31/deb/ /
   - filename: kubernetes-v1.32
     repo: deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/v1.32/deb/ /
+  - filename: kubernetes-v1.33
+    repo: deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/v1.33/deb/ /
 
 kernel_modules:
   - overlay

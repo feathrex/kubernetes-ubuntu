@@ -4266,6 +4266,32 @@ Troubleshooting Applications
     There is a better way to look at container logs
 
 
+JSON PATH
+
+  Query language to parse JSON data
+
+  Simple query:
+
+    kubectl get nodes -o jsonpath='{.items[*].metadata.name} {.items[*].status.allocatable.cpu}'
+
+
+  Formatted output:
+
+    kubectl get nodes -o jsonpath='{ range .items[*] }{.metadata.name}{"\t"}{.status.capacity.cpu}{"\n"}{end}'
+
+  Custom Columns
+
+    kubectl get nodes -o=custom-columns=<COLUMN NAME>:<JSONPATH>
+
+    kubectl get nodes -o=custom-columns=NODE:.metadata.name,CPU:.status.capacity.cpu
+
+  Sort By
+
+    kubectl get nodes --sort-by=.metadata.name
+
+
+
+
 
 
 
@@ -4339,13 +4365,6 @@ YAML BASICS
         - Banana                  - Apple
 
 
-JSON PATH
-
-  Query language to parse JSON data
-
-
-
-
 
 
   To express date/time expressed by ISO 8601 standard
@@ -4370,6 +4389,7 @@ JSON PATH
       containers:
       - name: nginx
         image: nginx:1.17.3
+
 
   Generate YAML from kubectl create:
 
