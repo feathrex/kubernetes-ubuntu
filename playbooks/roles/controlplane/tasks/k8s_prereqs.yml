@@ -28,3 +28,20 @@
   ansible.builtin.command: bash /tmp/get_helm.sh
   changed_when: false
 
+- name: Get nerdctl
+  ansible.builtin.get_url:
+    url: "{{ nerdctl_url }}"
+    dest: /tmp/
+    owner: root
+    group: root
+    mode: '0744'
+
+- name: Install nerdctl
+  ansible.builtin.unarchive:
+    src: "{{ nerdctl_package }}"
+    dest: /usr/local/bin
+    remote_src: true
+    owner: root
+    group: root
+    mode: '0755'
+

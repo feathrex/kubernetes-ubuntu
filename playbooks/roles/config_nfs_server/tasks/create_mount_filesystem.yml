@@ -10,5 +10,13 @@
     src: '{{ logical_volume_full_path }}'
     path: /mnt
     fstype: xfs
-    state: present
+    state: mounted
+
+- name: Change permissions on /mnt
+  ansible.builtin.file:
+    path: /mnt
+    owner: root
+    group: root
+    mode: '777'
+    state: directory
 

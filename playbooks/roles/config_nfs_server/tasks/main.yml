@@ -3,9 +3,12 @@
 - name: Set up disk for LVM
   ansible.builtin.include_tasks: setup_disk_lvm.yml
 
-- name: Create file system
+- name: Create and mount file system
   ansible.builtin.include_tasks: create_mount_filesystem.yml
 
 - name: Setup NFS server
   ansible.builtin.include_tasks: setup_nfs_server.yml
+
+- name: Setup K8S NFS CSI Driver
+  ansible.builtin.include_tasks: setup_nfs_csi_driver.yml
 

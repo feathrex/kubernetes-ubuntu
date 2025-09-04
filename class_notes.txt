@@ -1050,8 +1050,10 @@ Kubernetes Components
           service Name
            |
            |      Namespace
+           |      |
            |      |    service
-           |      |   |         domain
+           |      |   |
+           |      |   |         default domain (cluster.local)
            |      |   |        |
       db-service.dev.svc.cluster.local
 
@@ -1100,7 +1102,7 @@ Kubernetes Components
     For kubeadmin installs the staticPodPath will be /etc/kubernetes/mainfests.
     Check /var/lib/kubelet/config.yaml for staticPodPath
 
-    Can't be used to deploy K8S objects such as deployments, daemonsets or replicasets
+    Can't be used to deploy K8S objects such as deployments, DaemonSets or ReplicaSets
 
     Why use static pods?
       When using the kubeadm tool it uses static pods to build out the control
@@ -1112,7 +1114,7 @@ Kubernetes Components
     Created by kubelet                                Created by kube-apiserver (DaemonSet controller)
     Deploy control plane components as static pods.   Deploy monitoring agents, logging agents on nodes
                                         Ignored by the kube-scheduler
-                                        both static pods and daemonsets are ignored by the kube-scheduler
+                                        both static pods and DaemonSets are ignored by the kube-scheduler
 
 
   Kubernetes Kind List:
@@ -1618,11 +1620,11 @@ Kubernetes Components
 
       kubectl scale --replicas=6 -f "name_of_file.yml"
 
-      kubectl scale --replicas=6 replicaset "name_of_replicaset"
+      kubectl scale --replicas=6 ReplicaSet "name_of_ReplicaSet"
 
       kubectl apply -f "name_of_file.yml" <-- after updating # of replicas in file.
 
-      kubectl edit replicaset "name_of_replicatset"
+      kubectl edit ReplicaSet "name_of_replicatset"
 
     Labels and Selectors are KEY for ReplicaSets and allows a ReplicaSet to know
     which pods to monitor in the event of pod failure.
@@ -1949,23 +1951,24 @@ Ways to create resources
   kubectl run
     easy way to get started
 
-  kubectl create <resource>
+  kubectl create -f foo.yml (imperative)
     explicit, but lacks some features
     can't pass command-line arguments to deployments
     creates resources if they don't exist
     if a resource already exist, the kubectl create doesn't alter them.
 
-  kubectl create -f foo.yml or
 
   kubectl apply -f foo.yml (declaritive)
     all features are available
     requires writing YAML file
     declaritive
     creates resources if they don't exist
-    if a resource already exists, update them (to match definition provided
-    by the YAML frile)
+    if a resource already exists, updates them (to match definition provided by the YAML frile)
     stores the manifest as an annotation in the resource
     Remember: CRUD (Create, Replace, Update, Delete)
+
+    idempotent meaning if you apply the same configuration multiple times will result in the
+    desired state without error
 
   Creating Multiple Resources using a Manifest
 
@@ -2046,9 +2049,11 @@ Application Lifecycle Management
   Show history of deployment:
     kubectl rollout history deployment my-deployment
 
-  To Rollback/Undo an application deployment:
+  To rollback/Undo an application deployment:
     kubectl rollout undo deployment my-deployment
 
+  To get status of replicaset during update of deployment:
+    kubectl get replicaset
 
   Two strategies when doing application updates.
   Recreate
@@ -2058,6 +2063,9 @@ Application Lifecycle Management
   RollingUpdate (The Default Deployment Strategy)
     Scales the deployment up and down accordingly while deploying the new application
     image.
+
+
+
 
 
 Working with ConfigMaps or Secrets
@@ -2556,7 +2564,7 @@ Security
      /v1                        /v1                                                                /v1
       |                          |                                                                  |
       /deploments             /networkplicies                                               /certificatesigningrequests
-      /replicasets
+      /ReplicaSets
       /statefulsets
                     - list
                     - get
@@ -3060,9 +3068,22 @@ Storage
 
         Mounts a directory or file system from the docker host to the container
 
+        Example:
+
+          docker container run -v /data/mysql:/var/lib/mysql mysql
+
       Volume mount
 
         Mounts a volume from /var/lib/docker/volumes on the docker host to the container
+
+        Example:
+
+          docker container run -v data_volume:/var/lib/mysql mysql
+
+
+        New preferred way to mount volumes:
+
+          docker container run --mount type=bind,source=/data/mysql,target=/var/lib/mysql mysql
 
 
     Storage Drivers
@@ -3076,16 +3097,34 @@ Storage
         Overlay
         Overlay2
 
+      Which storage driver is used depends on the O.S. being used.
+
 
     Volume Drivers
+
+      NOT handled by storage drivers but rather VOLUME driver plugins
 
       For persistent storage
 
       Local is the default volume driver
 
+      Types of voume drivers
+
+        Local
+        Azure File Storage
+        Convoy
+        DigitalOcean Block Storage
+        Flocker
+        gce-docker
+        GlusterFS
+        NetApp
+        RexRay
+        Portworx
+        VMware vSphere Storage
+
 
   Container Storage Interface (CSI)
-    A universal standard
+    A universal standard not tied to any release of K8S
 
     Should call to provision a new volume
     Should call to delete a volume
@@ -3093,6 +3132,7 @@ Storage
     Should provision a new volume on the storage
     Should decommission the volume
     Should make the volume available on a node
+
 
   Volumes
 
@@ -3122,6 +3162,114 @@ Storage
 
 
   Persistent Volumes
+
+    How to create and user Persistent Volumeo
+
+      Step 1: Check your cluster's available storage classes
+
+        kubectl get storageclass
+
+
+      Step 2: Create a Persistent Volume
+
+        Create YAML file for persistent volume info:
+
+        vi persistent_volume.yml
+
+        apiVersion: v1
+        kind: PersistentVolume
+        metadata:
+          name: demo-pv
+        spec:
+          accessModes:
+            - ReadWriteOnce
+          capacity:
+            storage: 1Gi
+          storageClassName: standard
+          hostPath:
+            path: /mnt/demo-pv
+
+
+        Create persistent volume:
+
+        kubectl apply -f persistent_volume.yml
+
+        List existing persistent volumes (pv)
+
+        kubectl get pv
+
+
+      Step 3: Create a Persistent Volume Claim
+
+        Create YAML file for persisten volume claim info:
+
+        vi persistent_volume_claim.yml
+
+        apiVersion: v1
+        kind: PersistentVolumeClaim
+        metadata:
+          name: demo-pvc
+        spec:
+          accessModes:
+            - ReadWriteOnce
+          resources:
+            requests:
+              storage: 1Gi
+          storageClassName: standard
+          volumeName: demo-pv
+
+        Create persistent volume claim:
+
+        kubectl apply -f persistent_volume_claim.yml
+
+        List existing persistent volumes (pv) NOTE STATUS is now Bound
+
+        kubectl get pv
+
+
+      Step 4: Dynamically Provisioning PVs ****** USE THIS DURING TEST *******
+
+        vi persistent_volume_claim.yml
+
+        apiVersion: v1
+        kind: PersistentVolumeClaim
+        metadata:
+          name: pvc-dynamic
+        spec:
+          accessModes:
+            - ReadWriteOnce
+          resources:
+            requests:
+              storage: 1Gi
+          storageClassName: standard
+
+        Create persistent volume claim:
+
+        kubectl apply -f persistent_volume_claim.yml
+
+        List existing persistent volumes (pv) NOTE STATUS is now Bound
+
+        kubectl get pv
+
+      Step 5: Attach PVC to Pod
+
+      apiVersion: v1
+      kind: Pod
+      metadata:
+        name: pvc-pod
+      spec:
+        containers:
+          - name: pvc-pod-container
+            image: nginx:latest
+            volumeMounts:
+              - mountPath: /data
+                name: data
+        volumes:
+          - name: data
+            persistentVolumeClaim:
+              claimName: pvc-dynamic
+
+
 
     A cluster wide pool of storage to create volumes on
 
@@ -4410,7 +4558,7 @@ YAML BASICS
 
 Rolling Updates
   Rolling updates can be done on:
-    deployments, daemonsets, StatefulSets
+    deployments, DaemonSets, StatefulSets
 
   With rolling updates when a Deployment is updated it happens progressively.
   The Deployment controls multiple ReplicaSets

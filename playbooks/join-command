@@ -1,1 +1,1 @@
-kubeadm join 10.0.1.131:6443 --token mk4xfi.lpn1cp82wbmokga8 --discovery-token-ca-cert-hash sha256:a5475bba14a4dfda162aa213300ac6b7aec73e78909889e5c2e1f4098b76f3e0 
+kubeadm join 10.0.1.131:6443 --token o4ifhb.zmbigdy4b67lzin9 --discovery-token-ca-cert-hash sha256:d118126c6568502e93c82d9b56b8d4c8aa485f0da9c8acb6fe18a9c3484f20a4 

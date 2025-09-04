@@ -1,4 +1,5 @@
 ---
+
 - name: Install NFS client packages
   ansible.builtin.package:
     name: nfs-common

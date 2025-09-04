@@ -1,0 +1,16 @@
+---
+
+- name: Setup nfs-csi helm repo
+  kubernetes.core.helm_repository:
+    name: "{{ nfs_csi_name }}"
+    repo_url: "{{ nfs_csi_helm_repo }}"
+  become: false
+
+- name: Install nfs csi driver
+  kubernetes.core.helm:
+    name: "{{ nfs_csi_name }}"
+    chart_ref: "{{ nfs_csi_chart_ref }}"
+    chart_version: "{{ nfs_csi_version }}"
+    release_namespace: kube-system
+  become: false
+

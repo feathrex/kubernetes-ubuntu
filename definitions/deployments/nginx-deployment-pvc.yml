@@ -1,0 +1,47 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  creationTimestamp: null
+  labels:
+    app: nginx
+  name: nginx-deployment
+spec:
+  replicas: 4
+  selector:
+    matchLabels:
+      app: nginx        # The selectors MUST match the labels in the POD spec below
+      type: nginx-pod
+  template:
+    metadata:
+      creationTimestamp: null
+      labels:
+        app: nginx      # The labels MUST match the selectors in the Deployment spec above
+        type: nginx-pod
+    spec:
+      containers:
+      - image: nginx
+        name: nginx-container
+        volumeMounts:
+          - mountPath: /data
+            name: data
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: pvc-dynamic-nginx-deploy
+---
+kind: Service
+apiVersion: v1
+metadata:
+  name: nginx-service
+spec:
+  selector:
+    app: nginx # This label for the service MUST match the label in the pod/deployment 
+  ports:
+    - protocol: "TCP"
+      # Port accessible inside cluster
+      port: 80
+      # Port to forward to inside the pod
+      targetPort: 80
+      # Port accessible outside cluster
+      nodePort: 32002
+  type: NodePort
