@@ -4,6 +4,7 @@
   kubernetes.core.helm_repository:
     name: "{{ nfs_csi_name }}"
     repo_url: "{{ nfs_csi_helm_repo }}"
+  delegate_to: controller-01
   become: false
 
 - name: Install nfs csi driver
@@ -12,5 +13,6 @@
     chart_ref: "{{ nfs_csi_chart_ref }}"
     chart_version: "{{ nfs_csi_version }}"
     release_namespace: kube-system
+  delegate_to: controller-01
   become: false
 

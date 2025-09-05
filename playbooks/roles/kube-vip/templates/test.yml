@@ -3,7 +3,6 @@
 apiVersion: apps/v1
 kind: DaemonSet
 metadata:
-  creationTimestamp: null
   name: kube-vip-ds
   namespace: kube-system
 spec:
@@ -12,7 +11,6 @@ spec:
       name: kube-vip-ds
   template:
     metadata:
-      creationTimestamp: null
       labels:
         name: kube-vip-ds
     spec:
@@ -33,10 +31,10 @@ spec:
         - name: vip_arp
           value: "true"
         - name: port
-          value: "9345"
+          value: "6443"
         - name: vip_interface
-          value: "{{ kube_vip_interface }}"
-        - name: vip_cidr
+          value: enp0s3
+        - name: vip_subnet
           value: "32"
         - name: cp_enable
           value: "true"
@@ -55,10 +53,9 @@ spec:
         - name: vip_retryperiod
           value: "1"
         - name: address
-          value: "{{ kube_vip_ip_address }}"
-        - name: vip_loglevel
-          value: "{{ kube_vip_loglevel | quote }}"
+          value: 10.0.1.130
         image: ghcr.io/kube-vip/kube-vip:v0.9.1
+        imagePullPolicy: Always
         name: kube-vip
         resources: {}
         securityContext:
@@ -80,3 +77,4 @@ status:
   desiredNumberScheduled: 0
   numberMisscheduled: 0
   numberReady: 0
+

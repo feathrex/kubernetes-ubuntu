@@ -2,7 +2,7 @@
 
 - name: Copy the join command to server location
   ansible.builtin.copy: # src=join-command dest=/tmp/join-command.sh mode=0755
-    src: join-command
+    src: join-worker-command
     dest: /tmp/join-command.sh
     mode: '0755'
 

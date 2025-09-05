@@ -25,16 +25,26 @@
            --control-plane-endpoint={{ ansible_default_ipv4.address }}
   when: (ansible_facts['hostname'] == "controller-01") and (cilium_install == true)
 
-- name: Generate join command
+#
+# TESTING
+#
+#- name: Initialize the Kubernetes cluster using kubeadm to not use kube-proxy
+# ansible.builtin.command: kubeadm init --apiserver-advertise-address={{ ansible_default_ipv4.address }} \
+#          --apiserver-cert-extra-sans={{ ansible_default_ipv4.address }}  --node-name={{ ansible_hostname }} \
+#          --skip-phases=addon/kube-proxy --pod-network-cidr={{ pod_network_cidr }} \
+#          --control-plane-endpoint={{ kube_vip_ip_address }} --upload-certs
+# when: (ansible_facts['hostname'] == "controller-01") and (cilium_install == true)
+
+- name: Generate worker node join command
   ansible.builtin.command: kubeadm token create --print-join-command
-  register: join_command
+  register: join_worker_command
 
 - name: Set cluster join info into fact
   ansible.builtin.set_fact:
-    k8s_join: "{{ join_command.stdout }}"
+    k8s_join: "{{ join_worker_command.stdout }}"
 
 - name: Copy join command to local file
-  local_action: copy content="{{ join_command.stdout_lines[0] }}" dest="./join-command"
+  local_action: copy content="{{ join_worker_command.stdout_lines[0] }}" dest="./join-worker-command"
 
 - name: Set cluster join using command
   ansible.builtin.command: kubeadm token create --print-join-command

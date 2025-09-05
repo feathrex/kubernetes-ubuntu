@@ -6,6 +6,14 @@
     repo_url: "{{ kube_vip_helm_repo }}"
   become: false
 
+- name: Copy kube-vip manifest
+  ansible.builtin.template:
+    src: kube-vip-config.yaml.j2
+    dest: /etc/kubernetes/manifests/kube-vip-config.yaml
+    owner: root
+    group: root
+    mode: '0600'
+
 - name: Install kube-vip
   kubernetes.core.helm:
     name: kube-vip

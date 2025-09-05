@@ -5,6 +5,7 @@
 containerd_version: '1.7.27-0ubuntu1~24.04.1'
 #k8s_version: 1.32.3-1.1
 k8s_version: 1.33.0-1.1
+#k8s_version: 1.34.0-1.1
 
 user: feathrex
 
@@ -26,12 +27,10 @@ apt_keys:
   - https://pkgs.k8s.io/core:/stable:/v1.33/deb/Release.key
 
 apt_repos:
-  - filename: kubernetes-v1.31
-    repo: deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/v1.31/deb/ /
-  - filename: kubernetes-v1.32
-    repo: deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/v1.32/deb/ /
   - filename: kubernetes-v1.33
     repo: deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/v1.33/deb/ /
+  - filename: kubernetes-v1.34
+    repo: deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/v1.34/deb/ /
 
 kernel_modules:
   - overlay
@@ -150,6 +149,7 @@ kube_vip_helm_repo: "https://kube-vip.github.io/helm-charts/"
 kube_vip_version: "0.8.0"
 kube_vip_interface: "enp0s3"
 kube_vip_ip_address: "10.0.1.130"
+kube_vip_loglevel: "4"
 
 
 #

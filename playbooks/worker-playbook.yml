@@ -3,9 +3,9 @@
   hosts: workers
   become: true
 
-# roles:
-#   - common
-#   - workernodes
+  roles:
+    - common
+    - workernodes
 
   tasks:
 #   - name: Deploy "{{ user }}" ssh key
@@ -13,10 +13,10 @@
 #       name: common
 #       tasks_from: deploy-sshkey.yml
 
-#   - name: Setup NFS server
-#     ansible.builtin.include_role:
-#       name:  config_nfs_server
-#     when: inventory_hostname in groups['workers'][0]
+    - name: Setup NFS server
+      ansible.builtin.include_role:
+        name:  config_nfs_server
+      when: inventory_hostname in groups['workers'][0]
 
     - name: Setup NFS client
       ansible.builtin.include_role:
