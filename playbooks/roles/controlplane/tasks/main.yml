@@ -7,6 +7,10 @@
   ansible.builtin.include_tasks: k8s_startup.yml
   when: ansible_facts['hostname'] == "controller-01"
 
+#- name: kube-vip setup
+# ansible.builtin.include_tasks: k8s_kube_vip_install.yml
+# when: (ansible_facts['hostname'] == "controller-01") and (cilium_install == true)
+
 - name: Setup feathrex User ENV
   ansible.builtin.include_tasks: feathrex_user_env.yml
 
@@ -16,10 +20,6 @@
 
 - name: Cilium setup
   ansible.builtin.include_tasks: k8s_cilium_install.yml
-  when: (ansible_facts['hostname'] == "controller-01") and (cilium_install == true)
-
-- name: kube-vip setup
-  ansible.builtin.include_tasks: k8s_kube_vip_install.yml
   when: (ansible_facts['hostname'] == "controller-01") and (cilium_install == true)
 
 - name: Copy CA Cert

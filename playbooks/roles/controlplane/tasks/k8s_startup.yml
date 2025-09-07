@@ -1,10 +1,5 @@
 ---
 
-- name: Debug
-  ansible.builtin.debug:
-    msg:
-      - "{{ cilium_install }}"
-      - "{{ cilium_install | type_debug }}"
 #
 # When using Calico CNI
 #

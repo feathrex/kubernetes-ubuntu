@@ -20,16 +20,9 @@
     chart_ref: kube-vip/kube-vip
     chart_version: "{{ kube_vip_version }}"
     release_namespace: kube-system
-#   values:
-#     kube-vip.config.vip_interface: enp0s3
-#     kube-vip.config.address: 10.0.1.130
-#     kube-vip.config.vip_arp: true
-#     kube-vip.config.controlplaine: true
-    # Check https://kube-vip.io/docs/installation/flags/
-    #set_values:
     set_values:
-      - value: vip_interface="enp0s3"
-      - value: address="10.0.1.130"
+      - value: vip_interface="{{ kube_vip_interface }}"
+      - value: address="{{ kube_vip_ip_address }}"
       - value: vip_arp="true"
       - value: controlplane="true"
       - value: svc_election="true"
