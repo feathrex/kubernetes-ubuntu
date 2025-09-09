@@ -1,0 +1,42 @@
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  labels:
+    kubernetes.io/metadata.name: random-numbers
+  name: random-numbers
+spec:
+  finalizers:
+  - kubernetes
+...
+
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  labels:
+    app: random-number-server
+  name: random-number-server
+  namespace: random-numbers
+spec:
+  containers:
+  - name: random-number-server
+    image: contactnkm/random-number-server:latest
+    ports:
+    - containerPort: 3215
+...
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: random-number-service
+  namespace: random-numbers
+spec:
+  selector:
+    app: random-number-server
+  ports:
+    - protocol: TCP
+      port: 3215
+      targetPort: 3215
+...

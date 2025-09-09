@@ -1,0 +1,23 @@
+---
+
+kind: NetworkPolicy
+apiVersion: networking.k8s.io/v1
+metadata:
+  name: api-allow-updated-2
+spec:
+  podSelector:
+    matchLabels:
+      app: bookstore
+      role: api
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchExpressions:
+        - key: namespace
+          operator: In
+          # Either work
+          #values: ["frontend", "backend"]  
+          values:
+            - frontend
+            - backend
+
