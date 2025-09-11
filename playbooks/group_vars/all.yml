@@ -18,7 +18,7 @@ cilium_install: true
 # When set to TRUE/true the vxlan overlay is installed.
 # When set to FALSE/false the IPIP overlay is installed.
 #
-vxlan: true
+calico_vxlan_enable: true
 
 apt_keys:
 # - https://download.docker.com/linux/ubuntu/gpg

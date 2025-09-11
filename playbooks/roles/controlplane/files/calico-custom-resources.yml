@@ -11,9 +11,8 @@ spec:
     # Note: The ipPools section cannot be modified post-install.
     ipPools:
     - name: default-ipv4-ippool
-      #blockSize: 26
       cidr: 10.240.0.0/16
-      encapsulation: VXLANCrossSubnet
+      encapsulation: VXLAN
       natOutgoing: Enabled
       nodeSelector: all()
 
