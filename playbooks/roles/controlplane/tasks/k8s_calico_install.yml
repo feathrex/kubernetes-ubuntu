@@ -3,8 +3,8 @@
 - name: Copy Calico Custom Resource yaml file
   ansible.builtin.copy:
     src: calico-custom-resources.yml
-    #dest: /tmp/calico-custom-resources.yml
-    dest: /tmp/values.yaml
+    dest: /tmp/calico-custom-resources.yml
+    #dest: /tmp/values.yaml
     mode: '0644'
     owner: feathrex
     group: feathrex
