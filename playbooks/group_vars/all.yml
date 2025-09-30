@@ -108,6 +108,19 @@ nfs_csi_chart_ref: "csi-driver-nfs/csi-driver-nfs"
 helm_install_script: https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-3
 
 #
+# Metrics Server
+#
+metrics_server_helm_repo: https://kubernetes-sigs.github.io/metrics-server/
+metrics_server_url: https://github.com/kubernetes-sigs/metrics-server/releases/latest/download/components.yaml
+
+#
+# Vertical Pod Autoscaler
+#
+vpa_git_repo: https://github.com/kubernetes/autoscaler.git
+#vpa_chdir: /tmp/autoscaler/vertical-pod-autoscaler/hack
+#vpa_install_cmd: /tmp/autoscaler/vertical-pod-autoscaler/hack/vpa-up.sh
+
+#
 # Cilium Variables
 #
 cilium_version: v1.18.1

@@ -22,6 +22,11 @@
   ansible.builtin.include_tasks: k8s_cilium_install.yml
   when: (ansible_facts['hostname'] == "controller-01") and (cilium_install == true)
 
+- name: Metrics Server setup
+  ansible.builtin.include_tasks: k8s_metrics_server_install.yml
+
 - name: Copy CA Cert
   ansible.builtin.include_tasks: update_ca_cert.yml
 
+- name: Install Vertical Pod Autoscaler
+  ansible.builtin.include_tasks: k8s_vpa_install.yml

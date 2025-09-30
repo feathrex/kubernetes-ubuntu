@@ -1,0 +1,16 @@
+---
+
+- name: Git clone latest VPA repo
+  ansible.builtin.git:
+    repo: "{{ vpa_git_repo }}"
+    dest: ~/autoscaler
+  become: true
+  become_user: feathrex
+
+- name: Execute vpa-up.sh script
+  ansible.builtin.command:
+    chdir: '~/autoscaler/vertical-pod-autoscaler/hack'
+    cmd: './vpa-up.sh'
+  become: true
+  become_user: feathrex
+
