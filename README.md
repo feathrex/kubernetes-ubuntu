@@ -21,12 +21,13 @@ Kubernetes build out using ansible playbooks and roles on Ubuntu server 24.04.3 
   - containerd_version: 1.7.27
   - k8s_version: 1.33.0-1.1
   - nfs_csi_version: 4.11.0
-  - cilium_version: v1.18.1
-  - cilium_cli_version: v0.18.6
+  - cilium_version: v1.18.2
+  - cilium_cli_version: v0.18.7
   - hubble_cli_version: v1.18.0
   - calico_version: v3.30.3
-  - kube_vip_version: 0.8.0
+  - kube_vip_version: 0.8.0 # Helm chart version
   - nerdctl_version: 2.1.3
+  - gatewayapi_version: 1.30
 
 ### Current file and directory layout
 
@@ -69,6 +70,7 @@ playbooks/
 │   │   ├── files
 │   │   │   ├── calico-custom-resources.yml
 │   │   │   ├── kube_vip_custom_values.yml
+│   │   │   ├── metrics-server-manifest.yaml
 │   │   │   └── old
 │   │   │       ├── calico.yaml
 │   │   │       └── tigera-operator.yaml
@@ -82,6 +84,7 @@ playbooks/
 │   │   │   ├── k8s_metrics_server_install.yml
 │   │   │   ├── k8s_prereqs.yml
 │   │   │   ├── k8s_startup.yml
+│   │   │   ├── k8s_vpa_install.yml
 │   │   │   ├── main.yml
 │   │   │   └── update_ca_cert.yml
 │   │   └── templates
@@ -123,3 +126,5 @@ playbooks/
 │       └── tasks
 │           └── main.yml
 └── worker-playbook.yml
+
+33 directories, 62 files

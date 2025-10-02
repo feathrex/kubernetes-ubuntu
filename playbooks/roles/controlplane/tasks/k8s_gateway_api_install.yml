@@ -1,0 +1,7 @@
+---
+
+- name: Install Kubernetes Gateway API
+  ansible.builtin.command: kubectl apply -k "{{ gateway_api_crd }}"
+  become: true
+  become_user: feathrex
+

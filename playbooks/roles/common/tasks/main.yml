@@ -146,11 +146,3 @@
   ansible.builtin.pause:
     seconds: 15
 
-#- name: Place hold on  K8S Software Packages
-#  ansible.builtin.dpkg_selections:
-#    name: "{{ kubernetes_packages }}"
-#    state: hold
-#  with_items:
-#    - "{{ kubernetes_packages }}"
-#
-

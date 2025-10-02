@@ -30,3 +30,7 @@
 
 - name: Install Vertical Pod Autoscaler
   ansible.builtin.include_tasks: k8s_vpa_install.yml
+
+- name: Install Gateway API CRDs
+  ansible.builtin.include_tasks: k8s_gateway_api_install.yml
+
