@@ -18,7 +18,7 @@ Kubernetes build out using ansible playbooks and roles on Ubuntu server 24.04.3 
   - playbooks/worker-playbook.yml
 
 ### Update playbooks/group_vars/all.yml to change version(s) of containerd, kubernetes, enable or disable calico network overlay
-  - containerd_version: 1.7.27
+  - containerd_version: 1.7.28
   - k8s_version: 1.33.0-1.1
   - nfs_csi_version: 4.11.0
   - cilium_version: v1.18.2
