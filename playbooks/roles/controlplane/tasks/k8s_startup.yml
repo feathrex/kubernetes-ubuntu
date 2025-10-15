@@ -3,7 +3,7 @@
 #
 # When using Calico CNI
 #
-- name: Initialize the Kubernetes cluster using kubeadm
+- name: Initialize the Kubernetes cluster using kubeadm to use Calico CNI
   ansible.builtin.command: kubeadm init --apiserver-advertise-address={{ ansible_default_ipv4.address }} \
       --apiserver-cert-extra-sans={{ ansible_default_ipv4.address }}  --node-name={{ ansible_hostname }} \
       --pod-network-cidr={{ pod_network_cidr }}
@@ -13,7 +13,7 @@
 # When using Cilium CNI
 # addition of the --skip-phases to not install kube-proxy
 #
-- name: Initialize the Kubernetes cluster using kubeadm to not use kube-proxy
+- name: Initialize the Kubernetes cluster using kubeadm to use Cilium CNI
   ansible.builtin.command: kubeadm init --apiserver-advertise-address={{ ansible_default_ipv4.address }} \
            --apiserver-cert-extra-sans={{ ansible_default_ipv4.address }}  --node-name={{ ansible_hostname }} \
            --skip-phases=addon/kube-proxy --pod-network-cidr={{ pod_network_cidr }} \
