@@ -2316,7 +2316,14 @@ Security
   k8s security primatives
     kube-apiserver first line of defense is to control access to it
 
+    Authentication:
       Who can access it?
+
+        Static Token File
+        Certificates
+        External Authentication Provider: LDAP
+        Service Accounts
+
         Authentication methods:
           Files:
             username and passowords
@@ -2326,7 +2333,9 @@ Security
            External authentication providers - LDAP
            Service accounts
 
+    Authorization:
       What can they do?
+
         RBAC Authorization
         ABAC Authorization
         Node Authorization
