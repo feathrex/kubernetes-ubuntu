@@ -98,7 +98,8 @@ nerdctl_package: /tmp/nerdctl-{{ nerdctl_version }}-linux-amd64.tar.gz
 # NFS CSI
 #
 nfs_csi_helm_repo: https://raw.githubusercontent.com/kubernetes-csi/csi-driver-nfs/master/charts
-nfs_csi_version: "4.11.0"
+#nfs_csi_version: "4.11.0"
+nfs_csi_version: "4.12.1"
 nfs_csi_name: "csi-driver-nfs"
 nfs_csi_chart_ref: "csi-driver-nfs/csi-driver-nfs"
 
