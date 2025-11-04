@@ -128,7 +128,7 @@ cilium_version: v1.18.3
 
 cilium_helm_repo: https://helm.cilium.io/
 
-cilium_cli_version: v0.18.7
+cilium_cli_version: v0.18.8
 cilium_cli_arch: amd64
 cilium_cli_version_url: https://raw.githubusercontent.com/cilium/cilium-cli/main/stable.txt
 
