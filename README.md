@@ -24,7 +24,7 @@ Kubernetes build out using ansible playbooks and roles on Ubuntu server 24.04.3 
   - cilium_version: v1.18.3
   - cilium_cli_version: v0.18.8
   - hubble_cli_version: v1.18.3
-  - calico_version: v3.30.3
+  - calico_version: v3.31.0
   - kube_vip_version: 0.8.0 # Helm chart version
   - nerdctl_version: 2.1.3
   - gatewayapi_version: 1.30

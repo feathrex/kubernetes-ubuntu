@@ -149,7 +149,7 @@ hubble_cli_sha256sum: https://github.com/cilium/hubble/releases/download/{{ hubb
 #
 # Calico Variables
 #
-calico_version: v3.30.3
+calico_version: v3.31.0
 calico_custom_resource: /tmp/calico-custom-resources.yml
 #calico_url: https://raw.githubusercontent.com/projectcalico/calico/{{ calico_version }}/manifests/calico.yaml
 calico_url: https://raw.githubusercontent.com/projectcalico/calico/{{ calico_version }}/manifests/operator-crds.yaml
