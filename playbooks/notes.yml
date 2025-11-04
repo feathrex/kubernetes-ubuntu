@@ -1,0 +1,21 @@
+---
+
+# Tasks to possibly get latest cilium version automatically.
+#
+  tasks:
+  - name: Get info
+    ansible.builtin.uri:
+      url: "{{ cilium_cli_version_url }}"
+      method: GET
+      return_content: true
+    register: results
+
+  - name: Get cilium version
+    ansible.builtin.set_fact:
+      cilium_version: "{{ results.content | trim }}"
+
+  - name: Cilium Version
+    ansible.builtin.debug:
+      msg: "{{ cilium_version }}"
+
+...

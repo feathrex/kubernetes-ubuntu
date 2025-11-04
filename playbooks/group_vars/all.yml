@@ -3,9 +3,7 @@
 # Set version for containerd and k8s to be installed
 #
 containerd_version: '1.7.28-0ubuntu1~24.04.1'
-#k8s_version: 1.32.3-1.1
 k8s_version: 1.33.0-1.1
-#k8s_version: 1.34.0-1.1
 
 user: feathrex
 
@@ -22,8 +20,6 @@ calico_vxlan_enable: true
 
 apt_keys:
 # - https://download.docker.com/linux/ubuntu/gpg
-  - https://pkgs.k8s.io/core:/stable:/v1.31/deb/Release.key
-  - https://pkgs.k8s.io/core:/stable:/v1.32/deb/Release.key
   - https://pkgs.k8s.io/core:/stable:/v1.33/deb/Release.key
 
 apt_repos:
@@ -59,9 +55,6 @@ os_packages_all:
   - ipvsadm
   - socat
 
-#
-# For Ubuntu 22.04
-#
 controlplane_packages:
   - python3-pip
   - etcd-client
@@ -118,8 +111,6 @@ metrics_server_url: https://github.com/kubernetes-sigs/metrics-server/releases/l
 # Vertical Pod Autoscaler
 #
 vpa_git_repo: https://github.com/kubernetes/autoscaler.git
-#vpa_chdir: /tmp/autoscaler/vertical-pod-autoscaler/hack
-#vpa_install_cmd: /tmp/autoscaler/vertical-pod-autoscaler/hack/vpa-up.sh
 
 #
 # Cilium Variables
