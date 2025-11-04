@@ -161,7 +161,8 @@ calico_vxlan: https://raw.githubusercontent.com/projectcalico/calico/{{ calico_v
 # Kube VIP
 #
 kube_vip_helm_repo: "https://kube-vip.github.io/helm-charts/"
-kube_vip_version: "0.8.0"
+#kube_vip_version: "0.8.0"
+kube_vip_version: "0.9.1"
 kube_vip_interface: "enp0s3"
 kube_vip_ip_address: "10.0.1.130"
 kube_vip_loglevel: "4"
