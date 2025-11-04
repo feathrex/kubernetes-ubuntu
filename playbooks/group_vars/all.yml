@@ -124,7 +124,7 @@ vpa_git_repo: https://github.com/kubernetes/autoscaler.git
 #
 # Cilium Variables
 #
-cilium_version: v1.18.2
+cilium_version: v1.18.3
 
 cilium_helm_repo: https://helm.cilium.io/
 
