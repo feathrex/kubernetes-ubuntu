@@ -1,1 +1,1 @@
-kubeadm join 10.0.1.131:6443 --token irey0v.j719gzjeu38x2fwb --discovery-token-ca-cert-hash sha256:dfdec525ced78ec05ba9e6e8d0ec13f52f069dad86f059fad759c2bd92312d9b 
+kubeadm join 10.0.1.131:6443 --token 8qid91.95scobt3dstbiyt4 --discovery-token-ca-cert-hash sha256:97cb93c489842b1145ea75e1ff1d7a4728f1987c24115166a063c905f400be06 
