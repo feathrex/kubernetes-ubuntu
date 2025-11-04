@@ -138,7 +138,7 @@ cilium_cli_sha256sum: https://github.com/cilium/cilium-cli/releases/download/{{ 
 #
 # Hubble Varibles
 #
-hubble_cli_version: v1.18.0
+hubble_cli_version: v1.18.3
 hubble_cli_arch: amd64
 
 hubble_cli_version_url: https://raw.githubusercontent.com/cilium/hubble/master/stable.txt
