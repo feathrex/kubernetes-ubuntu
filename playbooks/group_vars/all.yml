@@ -172,7 +172,7 @@ kube_vip_loglevel: "4"
 # Gateway API v1.4.0
 #
 #gateway_api_crd: github.com/kubernetes-sigs/gateway-api/config/crd/experimental?ref=v1.3.0
-gateway_api_crd: github.com/kubernetes-sigs/gateway-api/config/crd/experimental?ref=v1.4.0
+gateway_api_crd: https://github.com/kubernetes-sigs/gateway-api/releases/download/v1.4.0/standard-install.yaml
 
 #
 # Define the pod CIDR network
