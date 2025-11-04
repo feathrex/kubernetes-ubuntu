@@ -27,7 +27,7 @@ Kubernetes build out using ansible playbooks and roles on Ubuntu server 24.04.3 
   - calico_version: v3.31.0
   - kube_vip_version: 0.8.0 # Helm chart version
   - nerdctl_version: 2.1.6
-  - gatewayapi_version: 1.30
+  - gatewayapi_version: 1.4.0
 
 ### Current Ansible File and Directory Layout
 
