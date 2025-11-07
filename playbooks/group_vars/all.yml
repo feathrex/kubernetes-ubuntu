@@ -20,6 +20,8 @@ calico_vxlan_enable: true
 
 apt_keys:
 # - https://download.docker.com/linux/ubuntu/gpg
+  - https://pkgs.k8s.io/core:/stable:/v1.31/deb/Release.key
+  - https://pkgs.k8s.io/core:/stable:/v1.32/deb/Release.key
   - https://pkgs.k8s.io/core:/stable:/v1.33/deb/Release.key
 
 apt_repos:
@@ -91,7 +93,6 @@ nerdctl_package: /tmp/nerdctl-{{ nerdctl_version }}-linux-amd64.tar.gz
 # NFS CSI
 #
 nfs_csi_helm_repo: https://raw.githubusercontent.com/kubernetes-csi/csi-driver-nfs/master/charts
-#nfs_csi_version: "4.11.0"
 nfs_csi_version: "4.12.1"
 nfs_csi_name: "csi-driver-nfs"
 nfs_csi_chart_ref: "csi-driver-nfs/csi-driver-nfs"
@@ -116,7 +117,6 @@ vpa_git_repo: https://github.com/kubernetes/autoscaler.git
 # Cilium Variables
 #
 cilium_version: v1.18.3
-
 cilium_helm_repo: https://helm.cilium.io/
 
 cilium_cli_version: v0.18.8
@@ -142,27 +142,24 @@ hubble_cli_sha256sum: https://github.com/cilium/hubble/releases/download/{{ hubb
 #
 calico_version: v3.31.0
 calico_custom_resource: /tmp/calico-custom-resources.yml
-#calico_url: https://raw.githubusercontent.com/projectcalico/calico/{{ calico_version }}/manifests/calico.yaml
-calico_url: https://raw.githubusercontent.com/projectcalico/calico/{{ calico_version }}/manifests/operator-crds.yaml
 kubectl_calico_url: https://github.com/projectcalico/calico/releases/download/{{ calico_version }}/calicoctl-linux-amd64
-calico_vxlan: https://raw.githubusercontent.com/projectcalico/calico/{{ calico_version }}/manifests/tigera-operator.yaml
+#calico_url: https://raw.githubusercontent.com/projectcalico/calico/{{ calico_version }}/manifests/calico.yaml
+#calico_url: https://raw.githubusercontent.com/projectcalico/calico/{{ calico_version }}/manifests/operator-crds.yaml
+#calico_vxlan: https://raw.githubusercontent.com/projectcalico/calico/{{ calico_version }}/manifests/tigera-operator.yaml
 
 
 #
 # Kube VIP
 #
 kube_vip_helm_repo: "https://kube-vip.github.io/helm-charts/"
-#kube_vip_version: "0.8.0"
 kube_vip_version: "0.9.1"
 kube_vip_interface: "enp0s3"
 kube_vip_ip_address: "10.0.1.130"
 kube_vip_loglevel: "4"
 
 #
-# Gateway API v1.3.0
 # Gateway API v1.4.0
 #
-#gateway_api_crd: github.com/kubernetes-sigs/gateway-api/config/crd/experimental?ref=v1.3.0
 gateway_api_crd: https://github.com/kubernetes-sigs/gateway-api/releases/download/v1.4.0/standard-install.yaml
 
 #

@@ -3,8 +3,8 @@
 - name: Copy Calico Custom Resource yaml file
   ansible.builtin.copy:
     src: calico-custom-resources.yml
-    dest: /tmp/calico-custom-resources.yml
-    #dest: /tmp/values.yaml
+    #dest: /tmp/calico-custom-resources.yml
+    dest: "{{ calico_custom_resource }}"
     mode: '0644'
     owner: "{{ ansible_user }}"
     group: "{{ ansible_user }}"
@@ -25,7 +25,6 @@
     chart_version: "{{ calico_version }}"
     create_namespace: true
     release_namespace: tigera-operator
-#     #values_files: "{{ calico_custom_resource }}"
     values_files:
       #- "{{ calico_vxlan }}"            # when calico_vxlan is commented and calico_customresource isn't IP-in-IP is used
       - "{{ calico_custom_resource }}"   # when calico_vxlan is uncommented and calico_custom_resource is commented IP-in-IP is used
