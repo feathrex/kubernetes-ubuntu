@@ -3,9 +3,6 @@
   become: false
   gather_facts: true
 
-# vars_files:
-#   - /vagrant/playbooks/roles/common/vars/ssh_vars.yml
-
   vars:
     sshkey: "/home/{{ ansible_user }}/.ssh/id_ed25519.pub"
     sshkey_filename: "id_ed25519"

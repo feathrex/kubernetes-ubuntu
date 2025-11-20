@@ -22,4 +22,8 @@
     opts: rw,sync,hard
     state: mounted
     fstype: nfs
+  register: mount_results
+  retries: 5
+  delay: 15
+  until: mount_results is not failed
 
