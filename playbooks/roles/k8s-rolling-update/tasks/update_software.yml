@@ -1,7 +1,7 @@
 ---
 
 - name: Upgrade kubeadm, kubectl and kubelet packages
-  package:
+  ansible.builtin.package:
     name: "{{ kubernetes_packages }}"
     state: present
     update_cache: true

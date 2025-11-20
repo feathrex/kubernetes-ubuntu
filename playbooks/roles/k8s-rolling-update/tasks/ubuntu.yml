@@ -1,18 +1,18 @@
 ---
   - name: Update all packages
-    apt:
+    ansible.builtin.apt:
       upgrade: dist
       update_cache: true
       force_apt_get: true
     become: true
 
   - name: Check if reboot is required
-    stat:
+    ansible.builtin.stat:
       path: /var/run/reboot-required
     register: reboot_required
 
   - name: Reboot the server
-    reboot:
+    ansible.builtin.reboot:
       post_reboot_delay: 30
     become: true
     when: reboot_required.stat.exists

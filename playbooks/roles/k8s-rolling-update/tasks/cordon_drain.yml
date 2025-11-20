@@ -1,13 +1,13 @@
 ---
 - name: Cordon node
-  command: >-
+  ansible.builtin.command: >-
     {{ bin_dir }}/kubectl cordon
     {{ kube_override_hostname|default(inventory_hostname) }}
   delegate_to: "{{ groups['controllers'][0] }}"
   changed_when: false
 
 - name: Wait for node to cordon
-  command: >-
+  ansible.builtin.command: >-
     {{ bin_dir }}/kubectl get node
     {{ kube_override_hostname|default(inventory_hostname) }}
     -o json
@@ -19,7 +19,7 @@
   until: (wait_for_cordon['stdout'] | from_json).spec.unschedulable
 
 - name: Drain node
-  command: >-
+  ansible.builtin.command: >-
     {{ bin_dir }}/kubectl drain
     --force
     --ignore-daemonsets

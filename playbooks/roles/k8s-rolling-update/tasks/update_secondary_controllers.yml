@@ -3,7 +3,7 @@
 # Upgrade CNI Plugin IF necessary
 #
 - name: Execute kubeadm upgrade node on {{ ansible_hostname }}
-  command: >-
+  ansible.builtin.command: >-
     {{ bin_dir }}/kubeadm upgrade node
   when: ansible_hostname != primary_controller
   become: True

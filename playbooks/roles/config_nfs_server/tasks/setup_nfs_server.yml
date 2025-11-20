@@ -19,3 +19,6 @@
     state: present
   notify: Restart NFS Server
 
+- name: Flush Handlers
+  ansible.builtin.meta: flush_handlers
+
