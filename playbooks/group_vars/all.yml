@@ -18,6 +18,9 @@ cilium_install: true
 #
 calico_vxlan_enable: true
 
+#
+# General OS Variables
+#
 apt_keys:
 # - https://download.docker.com/linux/ubuntu/gpg
   - https://pkgs.k8s.io/core:/stable:/v1.31/deb/Release.key
@@ -92,8 +95,8 @@ nerdctl_package: /tmp/nerdctl-{{ nerdctl_version }}-linux-amd64.tar.gz
 #
 # NFS CSI
 #
-nfs_csi_helm_repo: https://raw.githubusercontent.com/kubernetes-csi/csi-driver-nfs/master/charts
 nfs_csi_version: "4.12.1"
+nfs_csi_helm_repo: https://raw.githubusercontent.com/kubernetes-csi/csi-driver-nfs/master/charts
 nfs_csi_name: "csi-driver-nfs"
 nfs_csi_chart_ref: "csi-driver-nfs/csi-driver-nfs"
 
@@ -151,8 +154,8 @@ kubectl_calico_url: https://github.com/projectcalico/calico/releases/download/{{
 #
 # Kube VIP
 #
-kube_vip_helm_repo: "https://kube-vip.github.io/helm-charts/"
 kube_vip_version: "v0.9.1"
+kube_vip_helm_repo: "https://kube-vip.github.io/helm-charts/"
 kube_vip_interface: "enp0s3"
 kube_vip_ip_address: "10.0.1.130"
 kube_vip_loglevel: "4"
@@ -169,6 +172,9 @@ pod_network_cidr: 10.240.0.0/16
 
 k8s_join_var: hostsvars['controller-01']['k8s_join']
 
+#
+# SSH Keys
+#
 sshkey: /home/"{{ user }}\"/.ssh/id_ed25519.pub
 sshkey_filename: id_ed25519
 ssh_dir_path: /home/"\{{ user }}\"/.ssh
