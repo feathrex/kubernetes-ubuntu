@@ -9,7 +9,8 @@
 
 #- name: kube-vip setup
 # ansible.builtin.include_tasks: k8s_kube_vip_install.yml
-# when: (ansible_facts['hostname'] == "controller-01") and (cilium_install == true)
+# when: (ansible_facts['hostname'] == "controller-01")
+  #when: (ansible_facts['hostname'] == "controller-01") and (cilium_install == true)
 
 - name: Setup feathrex User ENV
   ansible.builtin.include_tasks: feathrex_user_env.yml

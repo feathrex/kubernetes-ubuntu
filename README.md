@@ -3,11 +3,12 @@
 # Repository Name: kubernetes-ubuntu
 
 ## Project Description
-Kubernetes build out using ansible playbooks and roles on Ubuntu server 24.04.3 LTS using versions of software listed below
+Kubernetes cluster build using ansible playbooks and roles on Ubuntu server 24.04.3 LTS using versions of software listed below
 
 # Kubernetes Cluster Build Using Ansible Roles
 
 ## Kubernetes cluster built using Virtualbox and Ansible roles.
+  - Presumes use of Virtualbox
 
 ### Network Layout For Cluster
   - Public Network 10.0.1.xxx
@@ -33,22 +34,18 @@ Kubernetes build out using ansible playbooks and roles on Ubuntu server 24.04.3 
 
 playbooks/
 ├── ansible.cfg
-├── ansible-controller.yml
-├── cilium_install.sh
-├── cilium_values.yaml
 ├── controlplane-playbook.yml
 ├── deploy-sshkey.yml
 ├── group_vars
 │   └── all.yml
 ├── inventory.yml
-├── join-command
 ├── join-worker-command
+├── notes.yml
 ├── roles
 │   ├── common
 │   │   ├── handlers
 │   │   │   └── main.yml
 │   │   └── tasks
-│   │       ├── deploy-sshkey.yml
 │   │       └── main.yml
 │   ├── config_nfs_client
 │   │   ├── files
@@ -80,6 +77,7 @@ playbooks/
 │   │   │   ├── feathrex_user_env.yml
 │   │   │   ├── k8s_calico_install.yml
 │   │   │   ├── k8s_cilium_install.yml
+│   │   │   ├── k8s_gateway_api_install.yml
 │   │   │   ├── k8s_kube_vip_install.yml
 │   │   │   ├── k8s_metrics_server_install.yml
 │   │   │   ├── k8s_prereqs.yml
@@ -127,4 +125,4 @@ playbooks/
 │           └── main.yml
 └── worker-playbook.yml
 
-33 directories, 62 files
+33 directories, 59 files
