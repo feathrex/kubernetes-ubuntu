@@ -59,6 +59,8 @@ os_packages_all:
   - vim
   - ipvsadm
   - socat
+  - docker-ce-rootless-extras
+  - uidmap
 
 controlplane_packages:
   - python3-pip
@@ -119,10 +121,10 @@ vpa_git_repo: https://github.com/kubernetes/autoscaler.git
 #
 # Cilium Variables
 #
-cilium_version: v1.18.3
+cilium_version: v1.18.4
 cilium_helm_repo: https://helm.cilium.io/
 
-cilium_cli_version: v0.18.8
+cilium_cli_version: v0.18.9
 cilium_cli_arch: amd64
 cilium_cli_version_url: https://raw.githubusercontent.com/cilium/cilium-cli/main/stable.txt
 
@@ -143,7 +145,7 @@ hubble_cli_sha256sum: https://github.com/cilium/hubble/releases/download/{{ hubb
 #
 # Calico Variables
 #
-calico_version: v3.31.0
+calico_version: v3.31.2
 calico_custom_resource: /tmp/calico-custom-resources.yml
 kubectl_calico_url: https://github.com/projectcalico/calico/releases/download/{{ calico_version }}/calicoctl-linux-amd64
 #calico_url: https://raw.githubusercontent.com/projectcalico/calico/{{ calico_version }}/manifests/calico.yaml
