@@ -25,7 +25,7 @@ Kubernetes cluster build using ansible playbooks and roles on Ubuntu server 24.0
   - cilium_version: v1.18.4
   - cilium_cli_version: v0.18.8
   - hubble_cli_version: v1.18.3
-  - calico_version: v3.31.2
+  - calico_version: v3.31.3
   - kube_vip_version: 0.9.1 # Helm chart version
   - nerdctl_version: 2.1.6
   - gatewayapi_version: 1.4.0

@@ -7,12 +7,22 @@
   delegate_to: controller-01
   become: false
 
+- name: Copy over custom NFS CSI values file for helm install
+  ansible.builtin.copy:
+    src: "custom_nfs_csi_values.yaml"
+    dest: "/tmp/custom_nfs_csi_values.yaml"
+    mode: "0644"
+  delegate_to: controller-01
+
 - name: Install nfs csi driver
   kubernetes.core.helm:
     name: "{{ nfs_csi_name }}"
     chart_ref: "{{ nfs_csi_chart_ref }}"
     chart_version: "{{ nfs_csi_version }}"
     release_namespace: kube-system
+    state: present
+    values_files:
+      - "/tmp/custom_nfs_csi_values.yaml"
   delegate_to: controller-01
   become: false
 

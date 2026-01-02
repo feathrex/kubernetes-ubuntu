@@ -1,0 +1,20 @@
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: myapp-pod
+  labels:
+    app: myapp
+    tier: front-end
+    costCenter: Amer
+spec:
+  containers:
+  - name: myapp-container
+    image: nginx:alpine
+    ports:
+    - containerPort: 80
+      protocol: TCP
+  - name: busybox-container
+    image: busybox:latest
+    command: ['sh', '-c', 'echo Hello from the Pod! && sleep 3600'] 
+

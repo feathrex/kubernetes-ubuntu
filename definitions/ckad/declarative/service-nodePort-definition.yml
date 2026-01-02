@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: myapp-service
+spec:
+  type: NodePort
+  ports:              # An array object
+  - targetPort: 80    # Port on the pod running the app
+    port: 80          # Port on the service object (only mandatory field)
+    nodePort: 30008   # Port on the node(s) that exposes the application to external users
+  selector:
+    app: myapp
+    tier: front-end
+

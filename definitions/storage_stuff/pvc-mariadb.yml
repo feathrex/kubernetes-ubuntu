@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: mariadb-nfs-pvc
+  labels:
+    app: mariadb-storage
+spec:
+  accessModes:
+    - ReadWriteMany # Must match or be a subset of the PV's accessModes
+  storageClassName: nfs-storage # Leave empty for manual provisioning, or specify if using a StorageClass
+  resources:
+    requests:
+      storage: 1Gi # Request a specific amount of storage
+  selector:
+    matchLabels:
+      storage-type: mariadb-nfs

@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: mariadb-nfs-pv
+  labels:
+    storage-type: mariadb-nfs
+spec:
+  capacity:
+    storage: 5Gi # Adjust as needed
+  accessModes:
+    - ReadWriteMany # Or ReadWriteOnce, ReadOnlyMany depending on your needs
+  persistentVolumeReclaimPolicy: Retain # Or Delete, Recycle
+  nfs:
+    path: /mnt # Replace with your NFS share path
+    server: worker-01 # Replace with your NFS server IP or hostname

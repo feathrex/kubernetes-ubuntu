@@ -1,13 +1,14 @@
 apiVersion: v1
 kind: PersistentVolume
 metadata:
-  name: nfs-pv
+  name: wp-nfs-pv
 spec:
   capacity:
-    storage: 1Gi # Adjust as needed
+    storage: 10Gi # Adjust as needed
   accessModes:
     - ReadWriteMany # Or ReadWriteOnce, ReadOnlyMany depending on your needs
   persistentVolumeReclaimPolicy: Retain # Or Delete, Recycle
   nfs:
     path: /mnt # Replace with your NFS share path
     server: worker-01 # Replace with your NFS server IP or hostname
+    readOnly: false

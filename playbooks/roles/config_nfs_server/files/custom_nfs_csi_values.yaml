@@ -1,0 +1,20 @@
+---
+#nfs.server: worker-01
+#nfs.path: /mnt
+#storageClass.name: nfs-storage
+#storageClass.reclaimPolicy: Retain
+#storageClass.defaultClass: true
+
+storageClass:
+  create: create
+  name: nfs-csi-default
+  parameters:
+    server: worker-01
+    share: /mnt
+    mountPermissions: "0777"
+  reclaimPolicy: Delete
+  volumeBindingMode: Immediate
+  mountOptions:
+    - nfsvers=4.1
+
+...
