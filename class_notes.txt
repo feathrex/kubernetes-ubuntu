@@ -3065,7 +3065,7 @@ Storage
         Layer 4. Application Source Code
         Layer 5. Update Entrypoint
 
-        Layer 6. Container Layer
+        Layer 6. Container Layer  Is writable in a running container
 
     COPY-ON-WRITE
 

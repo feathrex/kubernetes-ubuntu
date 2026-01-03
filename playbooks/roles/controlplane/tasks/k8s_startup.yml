@@ -7,7 +7,7 @@
   ansible.builtin.command: kubeadm init --apiserver-advertise-address={{ ansible_default_ipv4.address }} \
       --apiserver-cert-extra-sans={{ ansible_default_ipv4.address }}  --node-name={{ ansible_hostname }} \
       --pod-network-cidr={{ pod_network_cidr }}
-  when: (ansible_facts['hostname'] == "controller-01") and (cilium_install == false)
+  when: (ansible_facts['hostname'] == "{{ controlplane }}") and (cilium_install == false)
 
 #
 # When using Cilium CNI
@@ -18,7 +18,7 @@
            --apiserver-cert-extra-sans={{ ansible_default_ipv4.address }}  --node-name={{ ansible_hostname }} \
            --skip-phases=addon/kube-proxy --pod-network-cidr={{ pod_network_cidr }} \
            --control-plane-endpoint={{ ansible_default_ipv4.address }}
-  when: (ansible_facts['hostname'] == "controller-01") and (cilium_install == true)
+  when: (ansible_facts['hostname'] == "{{ controlplane }}") and (cilium_install == true)
 
 #
 # TESTING
@@ -28,7 +28,7 @@
 #          --apiserver-cert-extra-sans={{ ansible_default_ipv4.address }}  --node-name={{ ansible_hostname }} \
 #          --skip-phases=addon/kube-proxy --pod-network-cidr={{ pod_network_cidr }} \
 #          --control-plane-endpoint={{ kube_vip_ip_address }} --upload-certs
-# when: (ansible_facts['hostname'] == "controller-01") and (cilium_install == true)
+# when: (ansible_facts['hostname'] == "{{ controlplane }}") and (cilium_install == true)
 
 - name: Generate worker node join command
   ansible.builtin.command: kubeadm token create --print-join-command

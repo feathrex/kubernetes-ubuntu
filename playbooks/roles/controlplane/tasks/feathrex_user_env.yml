@@ -61,7 +61,7 @@
   with_items:
     - cp -i /etc/kubernetes/admin.conf /home/"{{ user }}"/.kube/config
     - chown "{{ user }}":"{{ user }}" /home/"{{ user }}"/.kube/config
-# when: ansible_facts['hostname'] == "controller-01"
+# when: ansible_facts['hostname'] == "{{ controlplane }}"
 
 - name: Adding calicoctl Environment Variables To .bashrc
   ansible.builtin.lineinfile:

@@ -12,6 +12,9 @@ user: feathrex
 #
 cilium_install: true
 
+# Set control plane node to controller-01 since it's not HA
+controlplane: controller-01
+
 #
 # When set to TRUE/true the vxlan overlay is installed.
 # When set to FALSE/false the IPIP overlay is installed.

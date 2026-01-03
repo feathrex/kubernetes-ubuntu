@@ -8,8 +8,8 @@
     mode: '0644'
     owner: "{{ ansible_user }}"
     group: "{{ ansible_user }}"
-  delegate_to: controller-01
-  when: ansible_facts['hostname'] == "controller-01"
+  delegate_to: "{{ controlplane }}"
+  when: ansible_facts['hostname'] == "{{ controlplane }}"
 
 - name: Setup calico helm repo
   kubernetes.core.helm_repository:
@@ -17,7 +17,7 @@
     repo_url: https://docs.tigera.io/calico/charts
     repo_state: present
   become: false
-  when: ansible_facts['hostname'] == "controller-01"
+  when: ansible_facts['hostname'] == "{{ controlplane }}"
 
 - name: Install calico
   kubernetes.core.helm:
@@ -30,5 +30,5 @@
       #- "{{ calico_vxlan }}"            # when calico_vxlan is commented and calico_customresource isn't IP-in-IP is used
       - "{{ calico_custom_resource }}"   # when calico_vxlan is uncommented and calico_custom_resource is commented IP-in-IP is used
   become: false
-  when: (ansible_facts['hostname'] == "controller-01") and (cilium_install == false)
+  when: (ansible_facts['hostname'] == "{{ controlplane }}") and (cilium_install == false)
 

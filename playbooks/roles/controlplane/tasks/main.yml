@@ -5,23 +5,23 @@
 
 - name: Cluster startup
   ansible.builtin.include_tasks: k8s_startup.yml
-  when: ansible_facts['hostname'] == "controller-01"
+  when: ansible_facts['hostname'] == "{{ controlplane }}"
 
 #- name: kube-vip setup
 # ansible.builtin.include_tasks: k8s_kube_vip_install.yml
-# when: (ansible_facts['hostname'] == "controller-01")
-# #when: (ansible_facts['hostname'] == "controller-01") and (cilium_install == true)
+# when: (ansible_facts['hostname'] == "{{ controlplane }}")
+# #when: (ansible_facts['hostname'] == "{{ controlplane }}") and (cilium_install == true)
 
 - name: Setup feathrex User ENV
   ansible.builtin.include_tasks: feathrex_user_env.yml
 
 - name: Calico setup
   ansible.builtin.include_tasks: k8s_calico_install.yml
-  when: (ansible_facts['hostname'] == "controller-01") and (cilium_install == false)
+  when: (ansible_facts['hostname'] == "{{ controlplane }}") and (cilium_install == false)
 
 - name: Cilium setup
   ansible.builtin.include_tasks: k8s_cilium_install.yml
-  when: (ansible_facts['hostname'] == "controller-01") and (cilium_install == true)
+  when: (ansible_facts['hostname'] == "{{ controlplane }}") and (cilium_install == true)
 
 - name: Metrics Server setup
   ansible.builtin.include_tasks: k8s_metrics_server_install.yml
