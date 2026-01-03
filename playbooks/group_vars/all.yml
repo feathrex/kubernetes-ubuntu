@@ -105,6 +105,8 @@ nfs_csi_helm_repo: https://raw.githubusercontent.com/kubernetes-csi/csi-driver-n
 nfs_csi_name: "csi-driver-nfs"
 nfs_csi_chart_ref: "csi-driver-nfs/csi-driver-nfs"
 
+nfsserver: worker-01
+
 #
 # Helm
 #

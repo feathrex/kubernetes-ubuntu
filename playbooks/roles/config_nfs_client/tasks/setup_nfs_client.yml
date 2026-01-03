@@ -17,7 +17,7 @@
 
 - name: Mount NFS
   ansible.posix.mount:
-    src: worker-01:/mnt
+    src: "{{ nfsserver }}":/mnt
     path: /mnt
     opts: rw,sync,hard
     state: mounted
