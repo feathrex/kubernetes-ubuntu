@@ -12,11 +12,11 @@
     line: export EDITOR=vim
     insertbefore: 'set -o vi'
 
-- name: Add user to root group
-  ansible.builtin.user:
-    name: "{{ user }}"
-    groups: root
-    append: true
+#- name: Add user to root group
+# ansible.builtin.user:
+#   name: "{{ user }}"
+#   groups: root
+#   append: true
 
 - name: Update user's .vimrc
   ansible.builtin.lineinfile:
