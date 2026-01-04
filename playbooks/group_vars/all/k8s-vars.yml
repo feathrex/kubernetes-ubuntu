@@ -1,0 +1,52 @@
+---
+#
+# Set version for containerd and k8s to be installed
+#
+containerd_version: '1.7.28-0ubuntu1~24.04.1'
+k8s_version: 1.33.0-1.1
+
+#
+# nerdctl
+#
+nerdctl_version: 2.1.6
+nerdctl_url: https://github.com/containerd/nerdctl/releases/download/v{{ nerdctl_version }}/nerdctl-{{ nerdctl_version }}-linux-amd64.tar.gz
+nerdctl_package: /tmp/nerdctl-{{ nerdctl_version }}-linux-amd64.tar.gz
+
+#
+# NFS CSI
+#
+nfs_csi_version: "4.12.1"
+nfs_csi_helm_repo: https://raw.githubusercontent.com/kubernetes-csi/csi-driver-nfs/master/charts
+nfs_csi_name: "csi-driver-nfs"
+nfs_csi_chart_ref: "csi-driver-nfs/csi-driver-nfs"
+
+nfs_mount_src: "worker-01:/mnt"
+
+#
+# Helm
+#
+helm_install_script: https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-3
+
+#
+# Metrics Server
+#
+metrics_server_helm_repo: https://kubernetes-sigs.github.io/metrics-server/
+metrics_server_url: https://github.com/kubernetes-sigs/metrics-server/releases/latest/download/components.yaml
+
+#
+# Vertical Pod Autoscaler
+#
+vpa_git_repo: https://github.com/kubernetes/autoscaler.git
+
+#
+# Gateway API v1.4.0
+#
+gateway_api_crd: https://github.com/kubernetes-sigs/gateway-api/releases/download/v1.4.0/standard-install.yaml
+
+#
+# Define the pod CIDR network
+#
+pod_network_cidr: 10.240.0.0/16
+
+k8s_join_var: hostsvars['controller-01']['k8s_join']
+

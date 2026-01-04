@@ -9,14 +9,18 @@
 - name: Set vim as my default editor
   ansible.builtin.lineinfile:
     path: "/home/{{ user }}/.bashrc"
-    line: export EDITOR=vim
-    insertbefore: 'set -o vi'
+    #line: export EDITOR=vim
+    #line: "{{ item.line }}"
+    line: |-
+      export EDITOR=vim
+      alias grafana_pass='kubectl get secret my-prometheus-grafana -o jsonpath="{.data.admin-password}" | base64 --decode ; echo'
 
-#- name: Add user to root group
-# ansible.builtin.user:
-#   name: "{{ user }}"
-#   groups: root
-#   append: true
+#   insertbefore: 'set -o vi'
+# loop:
+#   - { export EDITOR=vim }
+#   - { alias 'kubectl get secret my-prometheus-grafana -o jsonpath="{.data.admin-password}" | base64 --decode ; echo' }
+
+
 
 - name: Update user's .vimrc
   ansible.builtin.lineinfile:

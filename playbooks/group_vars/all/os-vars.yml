@@ -1,0 +1,93 @@
+---
+#
+#
+user: feathrex
+
+# Set control plane node to controller-01 since it's not HA
+controlplane: controller-01
+
+#
+# General OS Variables
+#
+apt_keys:
+# - https://download.docker.com/linux/ubuntu/gpg
+  - https://pkgs.k8s.io/core:/stable:/v1.31/deb/Release.key
+  - https://pkgs.k8s.io/core:/stable:/v1.32/deb/Release.key
+  - https://pkgs.k8s.io/core:/stable:/v1.33/deb/Release.key
+
+apt_repos:
+  - filename: kubernetes-v1.33
+    repo: deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/v1.33/deb/ /
+  - filename: kubernetes-v1.34
+    repo: deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/v1.34/deb/ /
+
+kernel_modules:
+  - overlay
+  - br_netfilter
+
+kubernetes_packages:
+  - "kubelet={{ k8s_version }}"
+  - "kubeadm={{ k8s_version }}"
+  - "kubectl={{ k8s_version }}"
+  - "containerd={{ containerd_version }}"
+
+os_packages_all:
+  - apt-transport-https
+  - bridge-utils
+  - ca-certificates
+  - chrony
+  - curl
+  - gnupg-agent
+  - ipset
+  - net-tools
+  - software-properties-common
+  - sshpass
+  - sysstat
+  - tree
+  - vim
+  - ipvsadm
+  - socat
+  - docker-ce-rootless-extras
+  - uidmap
+
+controlplane_packages:
+  - python3-pip
+  - etcd-client
+  - httping
+  - jq
+  - traceroute
+  - yamllint
+
+#
+# CNI pre-reqs
+#
+sysctl_settings:
+  - name: net.ipv4.ip_forward
+    value: 1
+  - name: net.bridge.bridge-nf-call-iptables
+    value: 1
+  - name: net.bridge.bridge-nf-call-ip6tables
+    value: 1
+  - name: net.ipv6.conf.all.disable_ipv6
+    value: 1
+  - name: net.ipv6.conf.default.disable_ipv6
+    value: 1
+  - name: net.ipv6.conf.lo.disable_ipv6
+    value: 1
+
+#
+# SSH Keys
+#
+sshkey: /home/"{{ user }}\"/.ssh/id_ed25519.pub
+sshkey_filename: id_ed25519
+ssh_dir_path: /home/"\{{ user }}\"/.ssh
+
+#
+# NFS & LVM variables
+#
+worker_pv: /dev/sdb
+volume_group: k8s-share-vg
+logical_volume: share-vol
+logical_volume_full_path: /dev/mapper/k8s--share--vg-share--vol
+logical_volume_size: "25%VG"
+

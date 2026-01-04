@@ -1,0 +1,17 @@
+---
+#
+# When set to TRUE/true the vxlan overlay is installed.
+# When set to FALSE/false the IPIP overlay is installed.
+#
+calico_vxlan_enable: true
+
+#
+# Calico Variables
+#
+calico_version: v3.31.3
+calico_custom_resource: /tmp/calico-custom-resources.yml
+kubectl_calico_url: https://github.com/projectcalico/calico/releases/download/{{ calico_version }}/calicoctl-linux-amd64
+#calico_url: https://raw.githubusercontent.com/projectcalico/calico/{{ calico_version }}/manifests/calico.yaml
+#calico_url: https://raw.githubusercontent.com/projectcalico/calico/{{ calico_version }}/manifests/operator-crds.yaml
+#calico_vxlan: https://raw.githubusercontent.com/projectcalico/calico/{{ calico_version }}/manifests/tigera-operator.yaml
+

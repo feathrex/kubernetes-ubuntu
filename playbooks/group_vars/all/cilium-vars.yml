@@ -1,0 +1,29 @@
+---
+#
+# Variable to install cilium CNI
+#
+cilium_install: true
+
+#
+# Cilium Variables
+#
+cilium_version: v1.18.4
+cilium_helm_repo: https://helm.cilium.io/
+
+cilium_cli_version: v0.18.9
+cilium_cli_arch: amd64
+cilium_cli_version_url: https://raw.githubusercontent.com/cilium/cilium-cli/main/stable.txt
+
+cilium_cli_url: https://github.com/cilium/cilium-cli/releases/download/{{ cilium_cli_version }}/cilium-linux-{{ cilium_cli_arch }}.tar.gz
+cilium_cli_sha256sum: https://github.com/cilium/cilium-cli/releases/download/{{ cilium_cli_version }}/cilium-linux-{{ cilium_cli_arch }}.tar.gz.sha256sum
+
+#
+# Hubble Varibles
+#
+hubble_cli_version: v1.18.3
+hubble_cli_arch: amd64
+
+hubble_cli_version_url: https://raw.githubusercontent.com/cilium/hubble/master/stable.txt
+hubble_cli_url: https://github.com/cilium/hubble/releases/download/{{ hubble_cli_version }}/hubble-linux-{{ hubble_cli_arch }}.tar.gz
+hubble_cli_sha256sum: https://github.com/cilium/hubble/releases/download/{{ hubble_cli_version }}/hubble-linux-{{ hubble_cli_arch }}.tar.gz.sha256sum
+

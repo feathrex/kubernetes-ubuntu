@@ -1,0 +1,10 @@
+---
+#
+# Kube VIP
+#
+kube_vip_version: "v0.9.2"
+kube_vip_helm_repo: "https://kube-vip.github.io/helm-charts/"
+kube_vip_interface: "enp0s3"
+kube_vip_ip_address: "10.0.1.130"
+kube_vip_loglevel: "4"
+

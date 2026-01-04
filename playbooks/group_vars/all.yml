@@ -1,197 +1,197 @@
----
+#---
+##
+## Set version for containerd and k8s to be installed
+##
+#containerd_version: '1.7.28-0ubuntu1~24.04.1'
+#k8s_version: 1.33.0-1.1
 #
-# Set version for containerd and k8s to be installed
+#user: feathrex
 #
-containerd_version: '1.7.28-0ubuntu1~24.04.1'
-k8s_version: 1.33.0-1.1
-
-user: feathrex
-
+##
+## Variable to install cilium CNI
+##
+#cilium_install: true
 #
-# Variable to install cilium CNI
+## Set control plane node to controller-01 since it's not HA
+#controlplane: controller-01
 #
-cilium_install: true
-
-# Set control plane node to controller-01 since it's not HA
-controlplane: controller-01
-
+##
+## When set to TRUE/true the vxlan overlay is installed.
+## When set to FALSE/false the IPIP overlay is installed.
+##
+#calico_vxlan_enable: true
 #
-# When set to TRUE/true the vxlan overlay is installed.
-# When set to FALSE/false the IPIP overlay is installed.
+##
+## General OS Variables
+##
+#apt_keys:
+## - https://download.docker.com/linux/ubuntu/gpg
+#  - https://pkgs.k8s.io/core:/stable:/v1.31/deb/Release.key
+#  - https://pkgs.k8s.io/core:/stable:/v1.32/deb/Release.key
+#  - https://pkgs.k8s.io/core:/stable:/v1.33/deb/Release.key
 #
-calico_vxlan_enable: true
-
+#apt_repos:
+#  - filename: kubernetes-v1.33
+#    repo: deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/v1.33/deb/ /
+#  - filename: kubernetes-v1.34
+#    repo: deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/v1.34/deb/ /
 #
-# General OS Variables
+#kernel_modules:
+#  - overlay
+#  - br_netfilter
 #
-apt_keys:
-# - https://download.docker.com/linux/ubuntu/gpg
-  - https://pkgs.k8s.io/core:/stable:/v1.31/deb/Release.key
-  - https://pkgs.k8s.io/core:/stable:/v1.32/deb/Release.key
-  - https://pkgs.k8s.io/core:/stable:/v1.33/deb/Release.key
-
-apt_repos:
-  - filename: kubernetes-v1.33
-    repo: deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/v1.33/deb/ /
-  - filename: kubernetes-v1.34
-    repo: deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/v1.34/deb/ /
-
-kernel_modules:
-  - overlay
-  - br_netfilter
-
-kubernetes_packages:
-  - "kubelet={{ k8s_version }}"
-  - "kubeadm={{ k8s_version }}"
-  - "kubectl={{ k8s_version }}"
-  - "containerd={{ containerd_version }}"
-
-os_packages_all:
-  - apt-transport-https
-  - bridge-utils
-  - ca-certificates
-  - chrony
-  - curl
-  - gnupg-agent
-  - ipset
-  - net-tools
-  - software-properties-common
-  - sshpass
-  - sysstat
-  - tree
-  - vim
-  - ipvsadm
-  - socat
-  - docker-ce-rootless-extras
-  - uidmap
-
-controlplane_packages:
-  - python3-pip
-  - etcd-client
-  - httping
-  - jq
-  - traceroute
-  - yamllint
-
+#kubernetes_packages:
+#  - "kubelet={{ k8s_version }}"
+#  - "kubeadm={{ k8s_version }}"
+#  - "kubectl={{ k8s_version }}"
+#  - "containerd={{ containerd_version }}"
 #
-# CNI pre-reqs
+#os_packages_all:
+#  - apt-transport-https
+#  - bridge-utils
+#  - ca-certificates
+#  - chrony
+#  - curl
+#  - gnupg-agent
+#  - ipset
+#  - net-tools
+#  - software-properties-common
+#  - sshpass
+#  - sysstat
+#  - tree
+#  - vim
+#  - ipvsadm
+#  - socat
+#  - docker-ce-rootless-extras
+#  - uidmap
 #
-sysctl_settings:
-  - name: net.ipv4.ip_forward
-    value: 1
-  - name: net.bridge.bridge-nf-call-iptables
-    value: 1
-  - name: net.bridge.bridge-nf-call-ip6tables
-    value: 1
-  - name: net.ipv6.conf.all.disable_ipv6
-    value: 1
-  - name: net.ipv6.conf.default.disable_ipv6
-    value: 1
-  - name: net.ipv6.conf.lo.disable_ipv6
-    value: 1
-
+#controlplane_packages:
+#  - python3-pip
+#  - etcd-client
+#  - httping
+#  - jq
+#  - traceroute
+#  - yamllint
 #
-# nerdctl
+##
+## CNI pre-reqs
+##
+#sysctl_settings:
+#  - name: net.ipv4.ip_forward
+#    value: 1
+#  - name: net.bridge.bridge-nf-call-iptables
+#    value: 1
+#  - name: net.bridge.bridge-nf-call-ip6tables
+#    value: 1
+#  - name: net.ipv6.conf.all.disable_ipv6
+#    value: 1
+#  - name: net.ipv6.conf.default.disable_ipv6
+#    value: 1
+#  - name: net.ipv6.conf.lo.disable_ipv6
+#    value: 1
 #
-nerdctl_version: 2.1.6
-nerdctl_url: https://github.com/containerd/nerdctl/releases/download/v{{ nerdctl_version }}/nerdctl-{{ nerdctl_version }}-linux-amd64.tar.gz
-nerdctl_package: /tmp/nerdctl-{{ nerdctl_version }}-linux-amd64.tar.gz
-
+##
+## nerdctl
+##
+#nerdctl_version: 2.1.6
+#nerdctl_url: https://github.com/containerd/nerdctl/releases/download/v{{ nerdctl_version }}/nerdctl-{{ nerdctl_version }}-linux-amd64.tar.gz
+#nerdctl_package: /tmp/nerdctl-{{ nerdctl_version }}-linux-amd64.tar.gz
 #
-# NFS CSI
+##
+## NFS CSI
+##
+#nfs_csi_version: "4.12.1"
+#nfs_csi_helm_repo: https://raw.githubusercontent.com/kubernetes-csi/csi-driver-nfs/master/charts
+#nfs_csi_name: "csi-driver-nfs"
+#nfs_csi_chart_ref: "csi-driver-nfs/csi-driver-nfs"
 #
-nfs_csi_version: "4.12.1"
-nfs_csi_helm_repo: https://raw.githubusercontent.com/kubernetes-csi/csi-driver-nfs/master/charts
-nfs_csi_name: "csi-driver-nfs"
-nfs_csi_chart_ref: "csi-driver-nfs/csi-driver-nfs"
-
-nfs_mount_src: "worker-01:/mnt"
-
+#nfs_mount_src: "worker-01:/mnt"
 #
-# Helm
+##
+## Helm
+##
+#helm_install_script: https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-3
 #
-helm_install_script: https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-3
-
+##
+## Metrics Server
+##
+#metrics_server_helm_repo: https://kubernetes-sigs.github.io/metrics-server/
+#metrics_server_url: https://github.com/kubernetes-sigs/metrics-server/releases/latest/download/components.yaml
 #
-# Metrics Server
+##
+## Vertical Pod Autoscaler
+##
+#vpa_git_repo: https://github.com/kubernetes/autoscaler.git
 #
-metrics_server_helm_repo: https://kubernetes-sigs.github.io/metrics-server/
-metrics_server_url: https://github.com/kubernetes-sigs/metrics-server/releases/latest/download/components.yaml
-
+##
+## Cilium Variables
+##
+#cilium_version: v1.18.4
+#cilium_helm_repo: https://helm.cilium.io/
 #
-# Vertical Pod Autoscaler
+#cilium_cli_version: v0.18.9
+#cilium_cli_arch: amd64
+#cilium_cli_version_url: https://raw.githubusercontent.com/cilium/cilium-cli/main/stable.txt
 #
-vpa_git_repo: https://github.com/kubernetes/autoscaler.git
-
+#cilium_cli_url: https://github.com/cilium/cilium-cli/releases/download/{{ cilium_cli_version }}/cilium-linux-{{ cilium_cli_arch }}.tar.gz
+#cilium_cli_sha256sum: https://github.com/cilium/cilium-cli/releases/download/{{ cilium_cli_version }}/cilium-linux-{{ cilium_cli_arch }}.tar.gz.sha256sum
 #
-# Cilium Variables
+##
+## Hubble Varibles
+##
+#hubble_cli_version: v1.18.3
+#hubble_cli_arch: amd64
 #
-cilium_version: v1.18.4
-cilium_helm_repo: https://helm.cilium.io/
-
-cilium_cli_version: v0.18.9
-cilium_cli_arch: amd64
-cilium_cli_version_url: https://raw.githubusercontent.com/cilium/cilium-cli/main/stable.txt
-
-cilium_cli_url: https://github.com/cilium/cilium-cli/releases/download/{{ cilium_cli_version }}/cilium-linux-{{ cilium_cli_arch }}.tar.gz
-cilium_cli_sha256sum: https://github.com/cilium/cilium-cli/releases/download/{{ cilium_cli_version }}/cilium-linux-{{ cilium_cli_arch }}.tar.gz.sha256sum
-
+#hubble_cli_version_url: https://raw.githubusercontent.com/cilium/hubble/master/stable.txt
+#hubble_cli_url: https://github.com/cilium/hubble/releases/download/{{ hubble_cli_version }}/hubble-linux-{{ hubble_cli_arch }}.tar.gz
+#hubble_cli_sha256sum: https://github.com/cilium/hubble/releases/download/{{ hubble_cli_version }}/hubble-linux-{{ hubble_cli_arch }}.tar.gz.sha256sum
 #
-# Hubble Varibles
 #
-hubble_cli_version: v1.18.3
-hubble_cli_arch: amd64
-
-hubble_cli_version_url: https://raw.githubusercontent.com/cilium/hubble/master/stable.txt
-hubble_cli_url: https://github.com/cilium/hubble/releases/download/{{ hubble_cli_version }}/hubble-linux-{{ hubble_cli_arch }}.tar.gz
-hubble_cli_sha256sum: https://github.com/cilium/hubble/releases/download/{{ hubble_cli_version }}/hubble-linux-{{ hubble_cli_arch }}.tar.gz.sha256sum
-
-
+##
+## Calico Variables
+##
+#calico_version: v3.31.3
+#calico_custom_resource: /tmp/calico-custom-resources.yml
+#kubectl_calico_url: https://github.com/projectcalico/calico/releases/download/{{ calico_version }}/calicoctl-linux-amd64
+##calico_url: https://raw.githubusercontent.com/projectcalico/calico/{{ calico_version }}/manifests/calico.yaml
+##calico_url: https://raw.githubusercontent.com/projectcalico/calico/{{ calico_version }}/manifests/operator-crds.yaml
+##calico_vxlan: https://raw.githubusercontent.com/projectcalico/calico/{{ calico_version }}/manifests/tigera-operator.yaml
 #
-# Calico Variables
 #
-calico_version: v3.31.3
-calico_custom_resource: /tmp/calico-custom-resources.yml
-kubectl_calico_url: https://github.com/projectcalico/calico/releases/download/{{ calico_version }}/calicoctl-linux-amd64
-#calico_url: https://raw.githubusercontent.com/projectcalico/calico/{{ calico_version }}/manifests/calico.yaml
-#calico_url: https://raw.githubusercontent.com/projectcalico/calico/{{ calico_version }}/manifests/operator-crds.yaml
-#calico_vxlan: https://raw.githubusercontent.com/projectcalico/calico/{{ calico_version }}/manifests/tigera-operator.yaml
-
-
+##
+## Kube VIP
+##
+#kube_vip_version: "v0.9.2"
+#kube_vip_helm_repo: "https://kube-vip.github.io/helm-charts/"
+#kube_vip_interface: "enp0s3"
+#kube_vip_ip_address: "10.0.1.130"
+#kube_vip_loglevel: "4"
 #
-# Kube VIP
+##
+## Gateway API v1.4.0
+##
+#gateway_api_crd: https://github.com/kubernetes-sigs/gateway-api/releases/download/v1.4.0/standard-install.yaml
 #
-kube_vip_version: "v0.9.2"
-kube_vip_helm_repo: "https://kube-vip.github.io/helm-charts/"
-kube_vip_interface: "enp0s3"
-kube_vip_ip_address: "10.0.1.130"
-kube_vip_loglevel: "4"
-
+##
+## Define the pod CIDR network
+##
+#pod_network_cidr: 10.240.0.0/16
 #
-# Gateway API v1.4.0
+#k8s_join_var: hostsvars['controller-01']['k8s_join']
 #
-gateway_api_crd: https://github.com/kubernetes-sigs/gateway-api/releases/download/v1.4.0/standard-install.yaml
-
+##
+## SSH Keys
+##
+#sshkey: /home/"{{ user }}\"/.ssh/id_ed25519.pub
+#sshkey_filename: id_ed25519
+#ssh_dir_path: /home/"\{{ user }}\"/.ssh
 #
-# Define the pod CIDR network
+##
+## NFS & LVM variables
+##
+#worker_pv: /dev/sdb
+#volume_group: k8s-share-vg
+#logical_volume: share-vol
+#logical_volume_full_path: /dev/mapper/k8s--share--vg-share--vol
+#logical_volume_size: "25%VG"
 #
-pod_network_cidr: 10.240.0.0/16
-
-k8s_join_var: hostsvars['controller-01']['k8s_join']
-
-#
-# SSH Keys
-#
-sshkey: /home/"{{ user }}\"/.ssh/id_ed25519.pub
-sshkey_filename: id_ed25519
-ssh_dir_path: /home/"\{{ user }}\"/.ssh
-
-#
-# NFS & LVM variables
-#
-worker_pv: /dev/sdb
-volume_group: k8s-share-vg
-logical_volume: share-vol
-logical_volume_full_path: /dev/mapper/k8s--share--vg-share--vol
-logical_volume_size: "25%VG"
-
