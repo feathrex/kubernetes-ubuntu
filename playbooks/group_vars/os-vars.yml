@@ -11,13 +11,12 @@ controlplane: controller-01
 #
 apt_keys:
 # - https://download.docker.com/linux/ubuntu/gpg
-  - https://pkgs.k8s.io/core:/stable:/v1.31/deb/Release.key
-  - https://pkgs.k8s.io/core:/stable:/v1.32/deb/Release.key
-  - https://pkgs.k8s.io/core:/stable:/v1.33/deb/Release.key
+# - https://pkgs.k8s.io/core:/stable:/v1.33/deb/Release.key
+  - https://pkgs.k8s.io/core:/stable:/v1.34/deb/Release.key
 
 apt_repos:
-  - filename: kubernetes-v1.33
-    repo: deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/v1.33/deb/ /
+# - filename: kubernetes-v1.33
+#   repo: deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/v1.33/deb/ /
   - filename: kubernetes-v1.34
     repo: deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/v1.34/deb/ /
 
@@ -89,5 +88,5 @@ worker_pv: /dev/sdb
 volume_group: k8s-share-vg
 logical_volume: share-vol
 logical_volume_full_path: /dev/mapper/k8s--share--vg-share--vol
-logical_volume_size: "25%VG"
+logical_volume_size: "95%VG"
 

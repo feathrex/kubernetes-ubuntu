@@ -3210,7 +3210,7 @@ Storage
 
       Step 3: Create a Persistent Volume Claim
 
-        Create YAML file for persisten volume claim info:
+        Create YAML file for persistent volume claim info:
 
         vi persistent_volume_claim.yml
 
@@ -3237,6 +3237,11 @@ Storage
 
 
       Step 4: Dynamically Provisioning PVs ****** USE THIS DURING TEST *******
+
+      *** When using storage classes you do NOT need to create a PV because
+      *** it's created automatically when you use storageClass
+      *** you only need to create the PVC then attach the PVC to a POD
+      *** with the persistentVolumeClaim
 
         vi persistent_volume_claim.yml
 
