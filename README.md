@@ -20,14 +20,14 @@ Kubernetes cluster build using ansible playbooks and roles on Ubuntu server 24.0
 
 ### Update playbooks/group_vars/all.yml to change version(s) of containerd, kubernetes, enable or disable calico network overlay
   - containerd_version: 1.7.28
-  - k8s_version: 1.33.0-1.1
+  - k8s_version: 1.34.0-1.1
   - nfs_csi_version: 4.12.1
-  - cilium_version: v1.18.4
-  - cilium_cli_version: v0.18.8
-  - hubble_cli_version: v1.18.3
+  - cilium_version: v1.18.5
+  - cilium_cli_version: v0.18.9
+  - hubble_cli_version: v1.18.5
   - calico_version: v3.31.3
   - kube_vip_version: 0.9.1 # Helm chart version
-  - nerdctl_version: 2.1.6
+  - nerdctl_version: 2.2.1
   - gatewayapi_version: 1.4.0
   - crictl: 1.35.0
 
