@@ -4452,8 +4452,13 @@ JSON PATH
     kubectl get nodes --sort-by=.metadata.name
 
 
+Storage Troubleshooting
 
+  When a PV/PVC is stuck in "TERMINATING" state perform the following:
 
+    kubectl patch pv "PV_NAME" -n "NAMESPACE" -p '{"metadata":{"finalizers":null}}' --type=merge
+
+    kubectl patch pvc "PVC_NAME" -n "NAMESPACE" -p '{"metadata":{"finalizers":null}}' --type=merge
 
 
 
