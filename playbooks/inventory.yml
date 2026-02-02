@@ -5,8 +5,8 @@ all:
     ansible_user: feathrex
   children:
     ansible:
-      hosts:
-        ansible-c:
+#     hosts:
+#       ansible-c:
     cluster:
       hosts:
         controller-01:

@@ -1,0 +1,25 @@
+---
+- hosts: all
+  become: true
+  gather_facts: true
+
+  tasks:
+  - name: Add zsh package
+    ansible.builtin.package:
+      name: zsh
+      state: present
+
+  - name: Add test group
+    ansible.builtin.group:
+      name: test
+      gid: 2001
+      state: present
+
+  - name: Add test user
+    ansible.builtin.user:
+      name: test
+      uid: 2001
+      group: test
+      shell: /bin/bash
+      state: present
+
