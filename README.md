@@ -32,7 +32,7 @@ Kubernetes cluster build using ansible playbooks and roles on Ubuntu server 24.0
   - crictl: 1.35.0
 
 ### Current Ansible File and Directory Layout
-
+```
 playbooks/
 ├── ansible.cfg
 ├── controlplane-playbook.yml
@@ -127,3 +127,4 @@ playbooks/
 └── worker-playbook.yml
 
 33 directories, 59 files
+```
