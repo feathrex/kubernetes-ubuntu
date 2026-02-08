@@ -42,7 +42,6 @@
     - "{{ kubernetes_packages }}"
 
 - name: Load netfilter kernel module
-  community.general.modprobe:
     name: "{{ item }}"
     state: present
   with_items:
