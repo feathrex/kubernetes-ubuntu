@@ -5,6 +5,7 @@
 
 - name: Cluster startup
   ansible.builtin.include_tasks: k8s_startup.yml
+  #when: ansible_facts['hostname'] == controlplane
   when: ansible_facts['hostname'] == "{{ controlplane }}"
 
 #- name: kube-vip setup
@@ -17,10 +18,12 @@
 
 - name: Calico setup
   ansible.builtin.include_tasks: k8s_calico_install.yml
+  #when: (ansible_facts['hostname'] == controlplane ) and (cilium_install == true)
   when: (ansible_facts['hostname'] == "{{ controlplane }}") and (cilium_install == false)
 
 - name: Cilium setup
   ansible.builtin.include_tasks: k8s_cilium_install.yml
+  #when: (ansible_facts['hostname'] == controlplane ) and (cilium_install == true)
   when: (ansible_facts['hostname'] == "{{ controlplane }}") and (cilium_install == true)
 
 - name: Metrics Server setup

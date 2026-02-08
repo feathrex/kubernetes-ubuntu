@@ -30,20 +30,20 @@
 #          --control-plane-endpoint={{ kube_vip_ip_address }} --upload-certs
 # when: (ansible_facts['hostname'] == "{{ controlplane }}") and (cilium_install == true)
 
-- name: Generate worker node join command
-  ansible.builtin.command: kubeadm token create --print-join-command
-  register: join_worker_command
-
-- name: Set cluster join info into fact
-  ansible.builtin.set_fact:
-    k8s_join: "{{ join_worker_command.stdout }}"
-
-- name: Copy join command to local file
-  local_action: copy content="{{ join_worker_command.stdout_lines[0] }}" dest="./join-worker-command"
-
-- name: Set cluster join using command
-  ansible.builtin.command: kubeadm token create --print-join-command
-  register: k8s_join
+#- name: Generate worker node join command
+#  ansible.builtin.command: kubeadm token create --print-join-command
+#  register: join_worker_command
+#
+#- name: Set cluster join info into fact
+#  ansible.builtin.set_fact:
+#    k8s_join: "{{ join_worker_command.stdout }}"
+#
+#- name: Copy join command to local file
+#  local_action: copy content="{{ join_worker_command.stdout_lines[0] }}" dest="./join-worker-command"
+#
+#- name: Set cluster join using command
+#  ansible.builtin.command: kubeadm token create --print-join-command
+#  register: k8s_join
 
 - name: Create kubectl/bash completion
   ansible.builtin.shell: kubectl completion bash > /tmp/kubectl

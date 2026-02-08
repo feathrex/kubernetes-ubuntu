@@ -14,7 +14,7 @@
     owner: root
     group: root
     mode: '0755'
-# when: ansible_facts['hostname'] == "{{ controlplane }}"
+  when: ansible_facts['hostname'] == "{{ controlplane }}"
 
 - name: Download Helm Install Script
   ansible.builtin.get_url:

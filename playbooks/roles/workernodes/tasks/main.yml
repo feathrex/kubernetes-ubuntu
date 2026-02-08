@@ -1,11 +1,23 @@
 ---
 
-- name: Copy the join command to server location
-  ansible.builtin.copy: # src=join-command dest=/tmp/join-command.sh mode=0755
-    src: join-worker-command
-    dest: /tmp/join-command.sh
-    mode: '0755'
+#- name: Copy the join command to server location
+#  ansible.builtin.copy: # src=join-command dest=/tmp/join-command.sh mode=0755
+#    src: join-worker-command
+#    dest: /tmp/join-command.sh
+#    mode: '0755'
+#
+#- name: Join the node to cluster
+#  ansible.builtin.command: sh /tmp/join-command.sh
 
-- name: Join the node to cluster
-  ansible.builtin.command: sh /tmp/join-command.sh
+- name: Generate worker node join command
+  ansible.builtin.command: kubeadm token create --print-join-command
+  delegate_to: "{{ controlplane }}"
+  register: join_worker_command
+
+- name: Display join command output
+  ansible.builtin.debug:
+    msg: "{{ join_worker.command.stdout }}"
+
+- name: Join worker nodes to cluster
+  ansible.builtin.command: "{{ join_worker_command.stdout }}"
 
