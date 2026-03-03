@@ -16,7 +16,7 @@
 
 - name: Display join command output
   ansible.builtin.debug:
-    msg: "{{ join_worker.command.stdout }}"
+    msg: "{{ join_worker_command.stdout }}"
 
 - name: Join worker nodes to cluster
   ansible.builtin.command: "{{ join_worker_command.stdout }}"
