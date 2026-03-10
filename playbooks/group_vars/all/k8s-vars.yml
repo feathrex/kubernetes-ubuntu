@@ -15,7 +15,7 @@ nerdctl_package: /tmp/nerdctl-{{ nerdctl_version }}-linux-amd64.tar.gz
 #
 # NFS CSI
 #
-nfs_csi_version: "4.12.1"
+nfs_csi_version: "4.13.1"
 nfs_csi_helm_repo: https://raw.githubusercontent.com/kubernetes-csi/csi-driver-nfs/master/charts
 nfs_csi_name: "csi-driver-nfs"
 nfs_csi_chart_ref: "csi-driver-nfs/csi-driver-nfs"
@@ -39,9 +39,10 @@ metrics_server_url: https://github.com/kubernetes-sigs/metrics-server/releases/l
 vpa_git_repo: https://github.com/kubernetes/autoscaler.git
 
 #
-# Gateway API v1.4.0
+# Gateway API v1.5.0
 #
-gateway_api_crd: https://github.com/kubernetes-sigs/gateway-api/releases/download/v1.4.0/standard-install.yaml
+gateway_api_version: 1.5.0
+gateway_api_crd: https://github.com/kubernetes-sigs/gateway-api/releases/download/v{{ gateway_api_version }}/standard-install.yaml
 
 #
 # Define the pod CIDR network
