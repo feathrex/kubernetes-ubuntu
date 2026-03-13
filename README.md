@@ -38,12 +38,25 @@ playbooks/
 ├── controlplane-playbook.yml
 ├── deploy-sshkey.yml
 ├── group_vars
-│   └── all.yml
+│   ├── all
+│   │   ├── all.yml
+│   │   ├── calico-vars.yml
+│   │   ├── cilium-vars.yml
+│   │   ├── k8s-vars.yml
+│   │   ├── kubevip-vars.yml
+│   │   └── os-vars.yml
+│   ├── all.yml
+│   ├── calico-vars.yml
+│   ├── cilium-vars.yml
+│   ├── k8s-vars.yml
+│   ├── kubevip-vars.yml
+│   └── os-vars.yml
 ├── inventory.yml
-├── join-worker-command
 ├── notes.yml
 ├── roles
 │   ├── common
+│   │   ├── files
+│   │   │   └── containerd-rootless-setuptool.sh
 │   │   ├── handlers
 │   │   │   └── main.yml
 │   │   └── tasks
@@ -56,6 +69,7 @@ playbooks/
 │   │       └── setup_nfs_client.yml
 │   ├── config_nfs_server
 │   │   ├── files
+│   │   │   └── custom_nfs_csi_values.yaml
 │   │   ├── handlers
 │   │   │   └── main.yml
 │   │   └── tasks
@@ -88,7 +102,8 @@ playbooks/
 │   │   │   └── update_ca_cert.yml
 │   │   └── templates
 │   │       ├── kube-vip-config.yaml.j2
-│   │       └── kube-vip-config.yaml.j2.backup
+│   │       ├── kube-vip-config.yaml.j2.backup
+│   │       └── kube-vip-config.yaml.j2.bkup
 │   ├── k8s-rolling-update
 │   │   ├── defaults
 │   │   │   └── main.yml
@@ -124,7 +139,8 @@ playbooks/
 │       │   └── main.yml
 │       └── tasks
 │           └── main.yml
+├── useradd-test.yml
 └── worker-playbook.yml
 
-33 directories, 59 files
+35 directories, 73 files
 ```
