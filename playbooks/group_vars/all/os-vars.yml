@@ -11,15 +11,19 @@ controlplane: controller-01
 #
 apt_keys:
 # - https://download.docker.com/linux/ubuntu/gpg
-  - https://pkgs.k8s.io/core:/stable:/v1.31/deb/Release.key
-  - https://pkgs.k8s.io/core:/stable:/v1.32/deb/Release.key
-  - https://pkgs.k8s.io/core:/stable:/v1.33/deb/Release.key
+# - https://pkgs.k8s.io/core:/stable:/v1.31/deb/Release.key
+# - https://pkgs.k8s.io/core:/stable:/v1.32/deb/Release.key
+#  - https://pkgs.k8s.io/core:/stable:/v1.33/deb/Release.key
+  - https://pkgs.k8s.io/core:/stable:/v1.34/deb/Release.key
+  - https://pkgs.k8s.io/core:/stable:/v1.35/deb/Release.key
 
 apt_repos:
-  - filename: kubernetes-v1.33
-    repo: deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/v1.33/deb/ /
+# - filename: kubernetes-v1.33
+#   repo: deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/v1.33/deb/ /
   - filename: kubernetes-v1.34
     repo: deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/v1.34/deb/ /
+  - filename: kubernetes-v1.35
+    repo: deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/v1.35/deb/ /
 
 kernel_modules:
   - overlay

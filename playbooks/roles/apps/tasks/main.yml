@@ -1,0 +1,25 @@
+- name: Set up Nginx Helm Repo
+  kubernetes.core.helm_repository:
+  ⦙ name: "{{ nginx_repo }}"
+  ⦙ repo_url: "{{ nginx_ingress_helm_repo }}"
+  become: false
+
+- name: Install cilium
+  kubernetes.core.helm:
+  ⦙ name: "{{ nginx_repo }}"
+  ⦙ chart_ref: "{{ nginx-chart }}"
+  ⦙ chart_version: "{{ nginx_ingress_version }}"
+  ⦙ release_namespace: nginx-ingress
+  ⦙ set_values:
+  ⦙ ⦙ - value: ipam.mode=kubernetes
+  ⦙ ⦙ - value: ipv4.enabled=true
+  ⦙ ⦙ - value: kubeProxyReplacement=true
+  ⦙ ⦙ - value: k8sServiceHost=10.0.1.131
+  ⦙ ⦙ - value: k8sServicePort=6443
+  ⦙ ⦙ - value: bpf.masquerade=true
+  ⦙ ⦙ - value: kubeProxyReplacement=true
+  ⦙ ⦙ - value: hubble.relay.enabled=true
+  ⦙ ⦙ - value: hubble.ui.enabled=true
+  ⦙ ⦙ - value: hubble.ui.service.type=NodePort
+  become: false
+

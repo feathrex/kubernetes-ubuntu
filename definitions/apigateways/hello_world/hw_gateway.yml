@@ -1,0 +1,46 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: main-gateway
+  namespace: nginx-gateway
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt-prod
+spec:
+  gatewayClassName: nginx
+  listeners:
+    # HTTP Listener
+    - name: http
+      port: 80
+      protocol: HTTP
+      allowedRoutes:
+        namespaces:
+          from: All
+
+    # HTTP'S Listener (Add Muliple HTTPS listner)
+    - name: https-api-artha-link
+      port: 443
+      protocol: HTTPS
+      hostname: domain1.com
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - kind: Secret
+            name: domain1-ssl
+            namespace: default
+      allowedRoutes:
+        namespaces:
+          from: All
+
+    - name: https-app-artha-link
+      port: 443
+      protocol: HTTPS
+      hostname: domain2.com
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - kind: Secret
+            name: domain2-ssl
+            namespace: default
+      allowedRoutes:
+        namespaces:
+          from: All

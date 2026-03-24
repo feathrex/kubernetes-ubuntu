@@ -913,7 +913,7 @@ Kubernetes Components
     Pods have level 3 (IP) connectivity, but services are level 4 (TCP or UDP)
     ports
 
-    /pause container is ALWAYS present w/in a pod.
+    /pause container is ALWAYS present w/in a pod. An infrastructure container w/in the pod.
     The purpose of the /pause container:
       Makes sure there is a network stack to map and does not change.
       /pause container holds the cgroups, reservations and namespaces of a pod
@@ -1347,11 +1347,11 @@ Kubernetes Components
     Load Balancer
 
 
-  API Gateway
+  Gateway API
 
     A newer version of Ingress
 
-  Ingress vs API Gateway
+  Ingress vs Gateway API
 
 
   ConfigMap
@@ -3548,7 +3548,13 @@ Networking
       Cluster Operators manage Gateways
       App Developers manage HTTPRoute, TCPRoute, GRPCRoute
 
+      Example:
+      Gateway classes are managed by the Infrastructure team
+      Gateways are managed by the cluster admins
+      HTTPRoute (tcp, udp, gRPC, etc..) managed by the application teams
+
     GatewayClass
+      Type of load balancing implementation
 
       Example
 
@@ -3560,6 +3566,7 @@ Networking
         controllerName: example.com/gateway-controller
 
     Gateway Object
+      The actual load balancer instance i.e. nginx
 
       Example
 
@@ -3575,6 +3582,8 @@ Networking
           port: 80
 
     HTTPRoute rule
+      Routing rules for mapping traffic to the correct service(s)
+        --> gateway --> backend
 
       Example
 
